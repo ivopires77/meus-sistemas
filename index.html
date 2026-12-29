@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3450b2">
 <meta name="apple-mobile-web-app-title" content="Sistemas">
-<meta name="description" content="Página de acesso (launcher, hub de links) com todos os aplicativos e sistemas publicados a partir do GitHub. Cada app é um bloco colorido grande com seu ícone; tocar abre o app. No fim há uma lista com o código de cada um no GitHub.">
+<meta name="description" content="Página de acesso (launcher, hub de links) com todos os aplicativos e sistemas publicados a partir do GitHub. Os apps ficam em lista, cada um numa faixa colorida com seu ícone; tocar abre o app. No fim há uma lista com o código de cada um no GitHub.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-180.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -27,13 +27,12 @@ h2{margin:0 0 8px;font-weight:800;font-size:22px;line-height:1.2}
 <body>
 <style>
 header{padding:24px 20px 20px}
-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-nav a{background:var(--c);color:#fff;display:flex;flex-direction:column;padding:0 16px 18px;overflow:hidden}
-nav svg{display:block;width:100%;max-width:210px;margin:0 auto;transition:transform .2s}
+nav a{background:var(--c);color:#fff;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:18px;align-items:center;padding:14px 20px}
+nav svg{display:block;width:72px;grid-row:1/3;transition:transform .2s}
 nav a:hover svg{transform:scale(1.05)}
-nav b{font-weight:800;font-size:clamp(18px,2.4vw,23px);line-height:1.15}
-nav span{font-size:15px;line-height:1.35;margin-top:4px}
-@media(min-width:680px){header{padding:32px 5vw 28px}nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav a{padding:0 24px 24px}}
+nav b{font-weight:800;font-size:clamp(20px,2.4vw,24px);line-height:1.15;align-self:end}
+nav span{font-size:15px;line-height:1.35;margin-top:4px;align-self:start}
+@media(min-width:680px){header{padding:32px 5vw 28px}nav a{padding:18px 5vw;grid-template-columns:88px minmax(0,1fr);column-gap:24px}nav svg{width:88px}}
 </style>
 <header><h1>Meus sistemas</h1></header>
 <nav aria-label="Aplicativos">
