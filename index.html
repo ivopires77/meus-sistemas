@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus sistemas</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3450b2">
+<meta name="apple-mobile-web-app-title" content="Sistemas">
+<meta name="description" content="Página de acesso (launcher, hub de links) com todos os aplicativos e sistemas publicados a partir do GitHub. Cada app é um bloco colorido grande com seu ícone; tocar abre o app. No fim há uma lista com o código de cada um no GitHub.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c10);--ink:light-dark(#14161c,#f3f4f7);--soft:light-dark(#565b68,#a9aebb);--line:light-dark(#dfe1e7,#292c35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1{margin:0;font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em}
+h2{margin:0 0 8px;font-weight:800;font-size:22px;line-height:1.2}
+:focus-visible{outline:3px solid #f5b942;outline-offset:-5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:24px 20px 20px}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+nav a{background:var(--c);color:#fff;display:flex;flex-direction:column;padding:0 16px 18px;overflow:hidden}
+nav svg{display:block;width:100%;max-width:210px;margin:0 auto;transition:transform .2s}
+nav a:hover svg{transform:scale(1.05)}
+nav b{font-weight:800;font-size:clamp(18px,2.4vw,23px);line-height:1.15}
+nav span{font-size:15px;line-height:1.35;margin-top:4px}
+@media(min-width:680px){header{padding:32px 5vw 28px}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav a{padding:0 24px 24px}}
+</style>
+<header><h1>Meus sistemas</h1></header>
+<nav aria-label="Aplicativos">
+<a style="--c:#3450b2" href="https://ivopires77.github.io/planner-familia/" target="_blank" rel="noopener">
+<svg viewBox="40 40 432 432" aria-hidden="true"><rect x="80" y="112" width="352" height="328" rx="60" fill="#fff"/><g fill="#c9d5fb"><rect x="152" y="76" width="30" height="72" rx="15"/><rect x="330" y="76" width="30" height="72" rx="15"/></g><g fill="#3b62cf"><circle cx="153" cy="218" r="33"/><path d="M117 296a36 36 0 0 1 72 0v86a12 12 0 0 1-12 12h-48a12 12 0 0 1-12-12z"/></g><g fill="#e9a93a"><circle cx="228" cy="290" r="25"/><path d="M201 350a27 27 0 0 1 54 0v34a10 10 0 0 1-10 10h-34a10 10 0 0 1-10-10z"/></g><g fill="#8a5fbf"><circle cx="289" cy="322" r="20"/><path d="M267 372a22 22 0 0 1 44 0v13a9 9 0 0 1-9 9h-26a9 9 0 0 1-9-9z"/></g><g fill="#e0604c"><circle cx="359" cy="218" r="33"/><path d="M323 296a36 36 0 0 1 72 0v86a12 12 0 0 1-12 12h-48a12 12 0 0 1-12-12z"/></g></svg>
+<b>Planner da família</b><span>Metas e semana do casal</span></a>
+<a style="--c:#2f6b4f" href="https://ivopires77.github.io/planner-familia/financas/" target="_blank" rel="noopener">
+<svg viewBox="40 40 432 432" aria-hidden="true"><path d="M256 84 92 220a22 22 0 0 0-8 17v163a32 32 0 0 0 32 32h280a32 32 0 0 0 32-32V237a22 22 0 0 0-8-17z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="146" y="322" width="52" height="72" rx="14" fill="#3b62cf"/><rect x="230" y="276" width="52" height="118" rx="14" fill="#e0604c"/><rect x="314" y="226" width="52" height="168" rx="14" fill="#e9a93a"/></svg>
+<b>Finanças da casa</b><span>Mesmo login do Planner</span></a>
+<a style="--c:#14161c" href="https://ivopires77.github.io/cifras-do-louvor/" target="_blank" rel="noopener">
+<svg viewBox="40 40 432 432" aria-hidden="true"><path d="M200 360V150l170-40v210" fill="none" stroke="#f5b942" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="160" cy="362" rx="52" ry="40" fill="#f5b942"/><ellipse cx="330" cy="322" rx="52" ry="40" fill="#f5b942"/></svg>
+<b>Cifras do Louvor</b><span>Músicas, repertórios e escala</span></a>
+<a style="--c:#1d4ed8" href="https://ivopires77.github.io/sermoes/" target="_blank" rel="noopener">
+<svg viewBox="40 40 432 432" aria-hidden="true"><path d="M256 150c-40-28-96-36-150-30v250c54-6 110 2 150 30 40-28 96-36 150-30V120c-54-6-110 2-150 30z" fill="#fff"/><path d="M256 150v250" stroke="#1d4ed8" stroke-width="12"/><path d="M176 190v110M146 222h60" stroke="#1d4ed8" stroke-width="16" stroke-linecap="round"/><path d="M290 200h80M290 240h80M290 280h60" stroke="#93c5fd" stroke-width="12" stroke-linecap="round"/></svg>
+<b>Sermões e Pregações</b><span>Mesmo login do Cifras</span></a>
+<a style="--c:#0f6e56" href="https://apoios-gest-o.vercel.app/" target="_blank" rel="noopener">
+<svg viewBox="40 40 432 432" aria-hidden="true"><rect x="116" y="100" width="280" height="336" rx="36" fill="#fff"/><rect x="196" y="74" width="120" height="56" rx="20" fill="#9fdcc6"/><g fill="none" stroke="#1d9e75" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M152 204l18 18 32-36M152 284l18 18 32-36M152 364l18 18 32-36"/></g><path d="M240 206h112M240 286h112M240 366h76" stroke="#0f6e56" stroke-width="18" stroke-linecap="round"/></svg>
+<b>Apoios</b><span>Mão de obra extra das lojas</span></a>
+<a style="--c:#17444a" href="https://dfstore.net.br/" target="_blank" rel="noopener">
+<svg viewBox="40 40 432 432" aria-hidden="true"><circle cx="256" cy="256" r="150" fill="#40d0c8"/><circle cx="256" cy="256" r="160" fill="none" stroke="#40d0c8" stroke-width="22" stroke-dasharray="20 21.9"/><text x="256" y="304" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="136" fill="#0f1419">Df</text></svg>
+<b>Daniela Fabricio Store</b><span>Loja de materiais para cílios</span></a>
+</nav>
+<style>
+section{padding:32px 20px 48px}
+ul{list-style:none;margin:0;padding:0}
+li a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;min-height:48px;padding:10px 0;border-bottom:1px solid var(--line)}
+li a:hover{text-decoration:underline}
+li b{font-weight:700}li span{color:var(--soft);font-size:15px}
+@media(min-width:680px){section{padding:44px 5vw 64px}ul{columns:2;column-gap:48px}li{break-inside:avoid}}
+</style>
+<section>
+<h2>Código no GitHub</h2>
+<ul>
+<li><a href="https://github.com/ivopires77/planner-familia" target="_blank" rel="noopener"><b>Planner e Finanças</b><span>planner-familia</span></a></li>
+<li><a href="https://github.com/ivopires77/cifras-do-louvor" target="_blank" rel="noopener"><b>Cifras do Louvor</b><span>cifras-do-louvor</span></a></li>
+<li><a href="https://github.com/ivopires77/sermoes" target="_blank" rel="noopener"><b>Sermões e Pregações</b><span>sermoes</span></a></li>
+<li><a href="https://github.com/ivopires77/sermoes-e-pregacoes" target="_blank" rel="noopener"><b>Sermões (cópia)</b><span>sermoes-e-pregacoes</span></a></li>
+<li><a href="https://github.com/ivopires77/apoios-gest-o" target="_blank" rel="noopener"><b>Apoios</b><span>apoios-gest-o, privado</span></a></li>
+<li><a href="https://github.com/ivopires77/danifabriciostore" target="_blank" rel="noopener"><b>Daniela Fabricio Store</b><span>danifabriciostore</span></a></li>
+</ul>
+</section>
+</body>
+</html>
