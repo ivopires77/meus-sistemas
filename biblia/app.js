@@ -55,7 +55,10 @@ function draw(i,marks){
 const text=i=>[`*${st.nome}*`,`Dia ${i+1} de 365 · ${SEM[dt(i).getDay()]}, ${dm(dt(i))}`,'',verse(i)[1]?`“${verse(i)[0]}” (${verse(i)[1]})`:verse(i)[0],'',...R[i][0].map(r=>'⬜ '+r[1]),'',`_${ask(i)}_`,'',`🎵 ${song(i).t}${song(i).a?' · '+song(i).a:''}`,song(i).u,'','Leu? Marque na imagem (ou troque ⬜ por ✅) e devolva no grupo.'].join('\n');
 const fname=i=>{const d=dt(i),z=n=>String(n).padStart(2,'0');return`Dia ${String(i+1).padStart(3,'0')} - ${z(d.getDate())}-${z(d.getMonth()+1)}.png`};
 const blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
-function paint(){const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
+// o player só é refeito quando a música muda, para marcar leitura não parar o som
+const vid=u=>(u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1];
+function som(){const s=song(cur);$('st').textContent=s.a?`${s.t} · ${s.a}`:s.t;if($('yt').getAttribute('href')==s.u)return;$('yt').href=s.u;$('player').innerHTML='';$('play').hidden=!vid(s.u)}
+function paint(){som();const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
  $('img').alt=`Dia ${cur+1}: ${R[cur][0].map(r=>r[1]).join('; ')}`;
  $('leg').textContent=text(cur);preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(text(cur));
  if($('hits').children.length!=b.length)$('hits').innerHTML=b.map((_,j)=>`<button data-j="${j}"></button>`).join('');
@@ -77,6 +80,7 @@ function zip(fs){const out=[],cd=[];let o=0,cl=0;for(const[n,b]of fs){const nm=n
  const h=mk(0x04034b50);cd.push(mk(0x02014b50,1),nm);cl+=46+nm.length;out.push(h,nm,b);o+=h.length+nm.length+b.length}
  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,cl,true);e.setUint32(16,o,true);return new Blob([...out,...cd,e.buffer],{type:'application/zip'})}
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('today').onclick=()=>go(hoje);
+$('play').onclick=()=>{const f=document.createElement('iframe');f.title='Música do dia';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube.com/embed/${vid(song(cur).u)}?autoplay=1&playsinline=1`;$('player').replaceChildren(f);$('play').hidden=true};
 $('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=cur+'.'+b.dataset.j;on.has(k)?on.delete(k):on.add(k);st.lido=[...on];keep();paint();months()};
 $('ms').onclick=e=>{const b=e.target.closest('button');if(b){mes=+b.dataset.m;months()}};
 $('ds').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);scrollTo(0,0)}};

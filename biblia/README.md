@@ -29,6 +29,10 @@ Endereço, depois que esta pasta estiver na branch `main`: https://ivopires77.gi
 
 As trocas de nome, versículo, pergunta e música ficam no navegador de quem editou (`localStorage`, chave `biblia12`). Não passam de um aparelho para outro.
 
+## Música do dia
+
+O botão "Ouvir aqui" abre o player do YouTube dentro do app. Se o dono do vídeo não permitir, usar "Abrir no YouTube".
+
 ## Controle de leitura
 
 Cada pessoa tem o seu: as leituras marcadas ficam na mesma chave `biblia12` (campo `lido`), só no aparelho dela. A imagem enviada ao grupo vai sempre sem marcações.
