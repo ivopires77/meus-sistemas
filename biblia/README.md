@@ -1,6 +1,6 @@
 # Bíblia em 12 meses
 
-Plano de leitura da Bíblia em 365 dias (1º/01 a 31/12/2027). Para cada dia, o app desenha uma imagem e monta uma legenda para mandar no grupo do WhatsApp. Site estático, sem login, sem servidor e sem etapa de build.
+Plano de leitura da Bíblia em 365 dias (1º/01 a 31/12/2027). Para cada dia, o app desenha uma imagem e monta uma legenda para mandar no grupo do WhatsApp. Site estático, sem etapa de build; só o login e o controle de leitura usam banco de dados.
 
 Endereço, depois que esta pasta estiver na branch `main`: https://ivopires77.github.io/meus-sistemas/biblia/
 
@@ -33,9 +33,13 @@ As trocas de nome, versículo, pergunta e música ficam no navegador de quem edi
 
 O botão "Ouvir aqui" abre o player do YouTube dentro do app. Se o dono do vídeo não permitir, usar "Abrir no YouTube".
 
-## Controle de leitura
+## Login e controle de leitura
 
-Cada pessoa tem o seu: as leituras marcadas ficam na mesma chave `biblia12` (campo `lido`), só no aparelho dela. A imagem enviada ao grupo vai sempre sem marcações.
+- A pessoa entra só com o celular (DDD + 9 dígitos), sem senha. Quem digitar o número vê e muda as leituras dele: decisão do Ivo.
+- Banco: Supabase do Cifras do Louvor, tabela `biblia_leitores` (telefone, leituras marcadas, datas). A tabela é fechada; o app só usa as funções `biblia_entrar` e `biblia_marcar` (`banco.js`).
+- As marcações também ficam no aparelho (`biblia12`). Sem internet, esperam em `pend` e são enviadas depois.
+- `admin.html`: andamento de cada número. Entra com a conta do Cifras do Ivo, liberada em `biblia_admins`. "Atrasado" conta os dias não lidos até ontem.
+- A imagem enviada ao grupo vai sempre sem marcações.
 
 ## Testar
 

@@ -46,7 +46,18 @@ label{display:grid;gap:6px;font-weight:800}
 #msg{min-height:1.5em}
 @media(min-width:800px){#top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#top>div:first-child{max-width:520px}}
 </style>
-<main class="wrap"><div id="top">
+<style>
+#entrar{min-height:100svh;display:grid;align-content:center;justify-items:center;padding:24px 18px;background:linear-gradient(#0f8fb3,#9be3d6 46%,#2fa7a0 46%,#0b4a55 78%)}
+#entrar form{width:100%;max-width:420px;display:grid;gap:16px;background:#0b4a55;border-radius:16px;padding:28px 22px;box-shadow:0 18px 40px #0006}
+#entrar img{width:72px;border-radius:16px}#entrar input{font-size:22px;min-height:56px}#entrar .main{min-height:56px;font-size:19px}
+#entrar small{font-size:15px;line-height:1.4}#erro:empty{display:none}#erro{color:#fff2b0;font-weight:800}
+</style>
+<section id="entrar" hidden><form novalidate><img src="icon-180.png" alt=""><h1>Bíblia em 12 meses</h1>
+<p>Digite seu celular para guardar o que você já leu.</p>
+<label>Celular com DDD<input id="fone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678"></label>
+<p id="erro" role="alert"></p><button class="main">Entrar</button>
+<small>Não tem senha: quem digitar seu número vê suas leituras. O organizador do grupo também vê seu número e seu andamento.</small></form></section>
+<main class="wrap" id="app" hidden><div id="top">
 <div><div id="nav"><button id="prev" aria-label="Dia anterior">‹</button><button id="today">Ir para hoje</button><button id="next" aria-label="Próximo dia">›</button></div>
 <div id="card"><img id="img" alt=""><div id="hits"></div></div>
 <section id="som" aria-label="Música do dia"><p>Música do dia<br><b id="st"></b></p><div id="player"></div><button id="play" class="main">▶ Ouvir aqui</button><a id="yt" class="btn" target="_blank" rel="noopener">Abrir no YouTube</a></section></div>
@@ -65,6 +76,7 @@ label{display:grid;gap:6px;font-weight:800}
 <style>
 #plan{background:#fff;color:#1c1a14}
 #plan p{color:#4a473d;margin-top:8px}
+#sair{background:none;color:var(--deep);padding:0 4px;min-height:44px;text-decoration:underline}
 #ms{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 12px}
 #ms button{background:#eceae3;color:#1c1a14;min-height:44px;padding:8px 14px}#ms button[aria-pressed=true]{background:var(--deep);color:#fff}
 #ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
@@ -72,9 +84,10 @@ label{display:grid;gap:6px;font-weight:800}
 #ds b{font-weight:800}#ds i{font-style:normal;color:#1d7a45}#ds button[aria-current=true]{background:var(--sun)}
 #plan :focus-visible{outline-color:var(--deep)}
 </style>
-<section id="plan"><div class="wrap"><h2>O plano completo</h2>
+<section id="plan" hidden><div class="wrap"><h2>O plano completo</h2>
 <p>Segunda a sexta: Antigo e Novo Testamento. Sábado: Antigo Testamento. Domingo: Salmos e Provérbios, leitura mais curta. Toque em um dia para abrir a imagem dele. Versículos: Almeida Revista e Corrigida, 1911.</p>
-<p><b id="prog" role="status"></b><br>Para marcar, toque nos círculos da imagem. Seu controle fica salvo só neste aparelho.</p>
+<p><b id="prog" role="status"></b><br>Para marcar, toque nos círculos da imagem. Você entrou com <span id="eu"></span>. <button id="sair">Trocar número</button></p>
 <div id="ms"></div><div id="ds"></div></div></section>
 <script src="dados.js"></script>
+<script src="banco.js"></script>
 <script src="app.js"></script></body></html>

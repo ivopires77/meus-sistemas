@@ -81,7 +81,7 @@ function zip(fs){const out=[],cd=[];let o=0,cl=0;for(const[n,b]of fs){const nm=n
  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,cl,true);e.setUint32(16,o,true);return new Blob([...out,...cd,e.buffer],{type:'application/zip'})}
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('today').onclick=()=>go(hoje);
 $('play').onclick=()=>{const f=document.createElement('iframe');f.title='Música do dia';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube.com/embed/${vid(song(cur).u)}?autoplay=1&playsinline=1`;$('player').replaceChildren(f);$('play').hidden=true};
-$('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=cur+'.'+b.dataset.j;on.has(k)?on.delete(k):on.add(k);st.lido=[...on];keep();paint();months()};
+$('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=cur+'.'+b.dataset.j;on.has(k)?on.delete(k):on.add(k);(st.pend??={})[k]=on.has(k);st.lido=[...on];keep();paint();months();enviar()};
 $('ms').onclick=e=>{const b=e.target.closest('button');if(b){mes=+b.dataset.m;months()}};
 $('ds').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);scrollTo(0,0)}};
 $('nome').oninput=e=>{st.nome=e.target.value;keep();paint()};
@@ -101,7 +101,24 @@ $('share').onclick=async()=>{
 $('save').onclick=async()=>{if(!pronta)return say('A imagem ainda está sendo montada. Toque de novo.');const c=copiar();baixar(pronta.name,pronta);say(await c?'Imagem salva e legenda copiada.':'Imagem salva. Toque em Copiar legenda para levar o link da música.')};
 $('lote').onclick=async()=>{const fs=[],n=Math.min(14,365-cur);for(let k=0;k<n;k++){say(`Montando ${k+1} de ${n}…`);fs.push([fname(cur+k),new Uint8Array(await(await blob(draw(cur+k,null)[0])).arrayBuffer())])}fs.push(['Legendas.txt',new TextEncoder().encode(Array.from({length:n},(_,k)=>text(cur+k)).join('\n\n----------------\n\n'))]);baixar(`Leituras a partir do dia ${cur+1}.zip`,zip(fs));say(`ZIP com ${n} imagens salvo.`)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text(cur));say('Legenda copiada, com o link da música.')}catch{say('Não deu para copiar. Use o botão Mandar só o texto.')}};
-go(cur);
+// login só com o telefone; sem internet as marcações esperam em st.pend
+let enviando=false;
+async function enviar(){if(enviando||!st.fone)return;enviando=true;
+ try{for(let k;(k=Object.keys(st.pend||{})[0]);){const v=st.pend[k];await rpc('biblia_marcar',{p_fone:st.fone,p_marca:k,p_lido:v});if(st.pend[k]===v)delete st.pend[k];keep()}}catch{}
+ enviando=false}
+const receber=l=>{on.clear();l.forEach(k=>on.add(k));for(const[k,v]of Object.entries(st.pend||{}))v?on.add(k):on.delete(k);st.lido=[...on];keep();paint();months()};
+async function buscar(){await enviar();const f=st.fone;try{const l=await rpc('biblia_entrar',{p_fone:f});if(f&&st.fone==f)receber(l)}catch{}}
+function tela(){const d=!!st.fone;$('entrar').hidden=d;$('app').hidden=$('plan').hidden=!d;$('eu').textContent=d?verFone(st.fone):''}
+$('fone').oninput=e=>{const n=soFone(e.target.value);if(foneOk(n))e.target.value=verFone(n);$('erro').textContent=''};
+$('entrar').onsubmit=async e=>{e.preventDefault();const n=soFone($('fone').value),b=e.target.querySelector('button');
+ if(!foneOk(n)){$('erro').textContent='Confira o número: DDD e 9 dígitos, como (11) 91234-5678.';$('fone').focus();return}
+ b.disabled=true;b.textContent='Entrando…';
+ try{const l=await rpc('biblia_entrar',{p_fone:n,p_lido:[...on]});st.fone=n;st.pend={};receber(l);tela();scrollTo(0,0)}
+ catch{$('erro').textContent='Não deu para entrar agora. Confira a internet e tente de novo.'}
+ b.disabled=false;b.textContent='Entrar'};
+$('sair').onclick=async()=>{await enviar();if(Object.keys(st.pend||{}).length&&!confirm('Há marcações que ainda não foram salvas. Sair mesmo assim?'))return;delete st.fone;st.pend={};receber([]);$('fone').value='';tela();scrollTo(0,0)};
+addEventListener('online',enviar);
+tela();go(cur);if(st.fone)buscar();
 Promise.all([document.fonts.load('800 40px "Alegreya Sans"','Êã1'),document.fonts.load('500 40px "Alegreya Sans"','Êã1')]).then(paint,()=>{});
 // aberto na tela de início de um dia para o outro: volta no dia certo
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date().toDateString()!=now.toDateString())location.reload()});
