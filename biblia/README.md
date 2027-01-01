@@ -2,7 +2,7 @@
 
 Plano de leitura da Bíblia em 365 dias (1º/01 a 31/12/2027). Para cada dia, o app desenha uma imagem e monta uma legenda para mandar no grupo do WhatsApp. Site estático, sem etapa de build; só o login e o controle de leitura usam banco de dados.
 
-Endereço, depois que esta pasta estiver na branch `main`: https://ivopires77.github.io/meus-sistemas/biblia/
+Endereço: https://biblia12meses.vercel.app (Vercel, pasta raiz `biblia`, publica sozinha a cada push na `main`). Painel: `/admin.html`. O endereço antigo, https://ivopires77.github.io/meus-sistemas/biblia/, continua funcionando.
 
 ## Arquivos
 
