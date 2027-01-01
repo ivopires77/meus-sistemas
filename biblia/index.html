@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Bíblia em 12 meses</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Plano de leitura da Bíblia em 365 dias, com imagem, versículo e música para cada dia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b4a55">
+<meta name="apple-mobile-web-app-title" content="Bíblia 12 meses">
+<meta property="og:title" content="Bíblia em 12 meses">
+<meta property="og:description" content="A leitura de hoje, com versículo e música.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(fontes/alegreya-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;src:url(fontes/alegreya-sans-800.woff2) format("woff2")}
+/* chão = cor profunda do mês; a imagem do dia é a figura da página */
+:root{--deep:#0b4a55;--sky:#0f8fb3;--sun:#fff2b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--deep);color:#fff;font:500 17px/1.5 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(32px,6vw,48px)}h2{font-size:30px}
+p{margin:0;max-width:62ch}
+button,.btn{font:800 17px/1.2 "Alegreya Sans","Segoe UI",sans-serif;min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:#ffffff24;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.main{background:var(--sun);color:#1c1a14}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+input,textarea,select{font:500 17px/1.4 "Alegreya Sans","Segoe UI",sans-serif;width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:2px solid #ffffff66;background:#00000038;color:#fff}
+label{display:grid;gap:6px;font-weight:800}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{display:grid;gap:20px 48px}
+#card{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--sky);box-shadow:0 18px 40px #0006}
+#card img{width:100%;height:100%;display:block}
+#card button{position:absolute;left:3%;width:94%;min-height:0;padding:0;background:none;border-radius:10px}
+#card button:focus-visible{outline-color:var(--deep)}
+#nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin-bottom:12px}
+#nav button{padding:8px}
+#side{display:grid;gap:16px;align-content:start}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}#acts>*{grid-column:1/-1}#acts .main{min-height:56px;font-size:19px}
+#nova{display:grid;gap:16px}#mus option{color:#1c1a14;background:#fff}textarea{resize:vertical}
+#cap{display:grid;gap:12px;background:#00000038;border-radius:16px;padding:16px}#cap h2{font-size:22px}#leg{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+#msg{min-height:1.5em}
+@media(min-width:800px){#top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#top>div:first-child{max-width:520px}}
+</style>
+<main class="wrap"><div id="top">
+<div><div id="nav"><button id="prev" aria-label="Dia anterior">‹</button><button id="today">Ir para hoje</button><button id="next" aria-label="Próximo dia">›</button></div>
+<div id="card"><img id="img" alt=""><div id="hits"></div></div></div>
+<div id="side"><h1>Bíblia em 12 meses</h1>
+<p>Ao enviar a imagem, a legenda com o link da música já fica copiada. É só colar no WhatsApp.</p>
+<div id="acts"><button id="share" class="main">Enviar imagem no WhatsApp</button><button id="save">Salvar imagem</button><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">Mandar só o texto</a></div>
+<p id="msg" role="status"></p>
+<div id="cap"><h2>Legenda do dia</h2><p id="leg"></p><button id="copy" class="main">Copiar legenda</button></div>
+<label>Nome no topo<input id="nome" maxlength="34"></label>
+<label>Versículo ou recado deste dia<textarea id="recado" rows="3" maxlength="170"></textarea></label>
+<label>Pergunta deste dia<input id="perg" maxlength="60"></label>
+<label>Música deste dia<select id="mus"></select></label>
+<div id="nova" hidden><label>Nome da música<input id="mt" maxlength="60"></label><label>Link do YouTube<input id="mu" type="url" inputmode="url" placeholder="Cole o link aqui"></label></div>
+<button id="lote">Baixar 14 dias de uma vez (ZIP)</button>
+</div></div></main>
+<style>
+#plan{background:#fff;color:#1c1a14}
+#plan p{color:#4a473d;margin-top:8px}
+#ms{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 12px}
+#ms button{background:#eceae3;color:#1c1a14;min-height:44px;padding:8px 14px}#ms button[aria-pressed=true]{background:var(--deep);color:#fff}
+#ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
+#ds button{background:none;color:#1c1a14;border-radius:0;border-bottom:1px solid #dcd9cf;padding:10px 4px;display:grid;grid-template-columns:62px 1fr;gap:10px;justify-items:start;text-align:left;font-weight:500}
+#ds b{font-weight:800}#ds button[aria-current=true]{background:var(--sun)}
+#plan :focus-visible{outline-color:var(--deep)}
+</style>
+<section id="plan"><div class="wrap"><h2>O plano completo</h2>
+<p>Segunda a sexta: Antigo e Novo Testamento. Sábado: Antigo Testamento. Domingo: Salmos e Provérbios, leitura mais curta. Toque em um dia para abrir a imagem dele. Versículos: Almeida Revista e Corrigida, 1911.</p>
+<div id="ms"></div><div id="ds"></div></div></section>
+<script src="dados.js"></script>
+<script src="app.js"></script></body></html>
