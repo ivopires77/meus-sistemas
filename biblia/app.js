@@ -11,6 +11,8 @@ hoje=Math.min(364,Math.max(0,Math.round((Date.UTC(now.getFullYear(),now.getMonth
 dm=d=>(d.getDate()==1?'1º':d.getDate())+' de '+MES[d.getMonth()];
 let st={nome:'Bíblia em 12 meses',rec:{},q:{},mus:{}},on=new Set(),cur=hoje,mes=dt(cur).getMonth(),boxes=[],pronta=null;
 try{const s=JSON.parse(localStorage.getItem('biblia12'));if(s&&s.rec&&s.q){st=s;st.mus=s.mus||{};if(/^Feliz Ano Novo! A jornada/.test(st.rec[0]))delete st.rec[0]}}catch{}
+on=new Set(st.lido||[]);
+const lido=i=>R[i][0].every((_,j)=>on.has(i+'.'+j));
 const keep=()=>{try{localStorage.setItem('biblia12',JSON.stringify(st))}catch{}};
 const verse=i=>st.rec[i]?[st.rec[i],'']:V[i],song=i=>st.mus[i]||S[P[i]];
 const ask=i=>st.q[i]??Q[dt(i).getDay()];
@@ -58,8 +60,8 @@ function paint(){const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
  $('leg').textContent=text(cur);preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(text(cur));
  if($('hits').children.length!=b.length)$('hits').innerHTML=b.map((_,j)=>`<button data-j="${j}"></button>`).join('');
  b.forEach(([y,h],j)=>{const e=$('hits').children[j],k=cur+'.'+j;e.style.top=y/14.4+'%';e.style.height=h/14.4+'%';e.setAttribute('aria-label','Marcar '+R[cur][0][j][1]);e.setAttribute('aria-pressed',on.has(k))})}
-function months(){$('ms').innerHTML=MES.map((m,j)=>`<button data-m="${j}" aria-pressed="${j==mes}">${m[0].toUpperCase()+m.slice(1,3)}</button>`).join('');
- $('ds').innerHTML=R.map((r,i)=>dt(i).getMonth()==mes?`<button data-i="${i}" aria-current="${i==cur}"><b>${dt(i).getDate()} ${SEM[dt(i).getDay()].slice(0,3).toLowerCase()}</b><span>${r[0].map(a=>a[1]).join('<br>')}</span></button>`:'').join('')}
+function months(){const n=R.filter((_,i)=>lido(i)).length;$('prog').textContent=`Você leu ${n} de 365 dias`;$('ms').innerHTML=MES.map((m,j)=>`<button data-m="${j}" aria-pressed="${j==mes}">${m[0].toUpperCase()+m.slice(1,3)}</button>`).join('');
+ $('ds').innerHTML=R.map((r,i)=>dt(i).getMonth()==mes?`<button data-i="${i}" aria-current="${i==cur}"><b>${dt(i).getDate()} ${SEM[dt(i).getDay()].slice(0,3).toLowerCase()}${lido(i)?' <i role="img" aria-label="lido">✓</i>':''}</b><span>${r[0].map(a=>a[1]).join('<br>')}</span></button>`:'').join('')}
 function go(i){cur=Math.min(364,Math.max(0,i));mes=dt(cur).getMonth();const p=C[mes],s=document.documentElement.style;s.setProperty('--deep',p[4]);s.setProperty('--sky',p[0]);s.setProperty('--sun',p[2]);document.querySelector('meta[name=theme-color]').content=p[4];
  $('nome').value=st.nome;$('recado').value=st.rec[cur]||V[cur][0];drawMus();$('perg').value=ask(cur);$('prev').disabled=!cur;$('next').disabled=cur==364;$('today').textContent=cur==hoje?'Hoje':'Voltar para hoje';$('msg').textContent='';
  $('lote').textContent=`Baixar 14 dias de uma vez, a partir de ${dt(cur).getDate()}/${mes+1} (ZIP)`;paint();months()}
@@ -75,7 +77,7 @@ function zip(fs){const out=[],cd=[];let o=0,cl=0;for(const[n,b]of fs){const nm=n
  const h=mk(0x04034b50);cd.push(mk(0x02014b50,1),nm);cl+=46+nm.length;out.push(h,nm,b);o+=h.length+nm.length+b.length}
  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,cl,true);e.setUint32(16,o,true);return new Blob([...out,...cd,e.buffer],{type:'application/zip'})}
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('today').onclick=()=>go(hoje);
-$('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=cur+'.'+b.dataset.j;on.has(k)?on.delete(k):on.add(k);paint()};
+$('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=cur+'.'+b.dataset.j;on.has(k)?on.delete(k):on.add(k);st.lido=[...on];keep();paint();months()};
 $('ms').onclick=e=>{const b=e.target.closest('button');if(b){mes=+b.dataset.m;months()}};
 $('ds').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);scrollTo(0,0)}};
 $('nome').oninput=e=>{st.nome=e.target.value;keep();paint()};

@@ -66,11 +66,12 @@ label{display:grid;gap:6px;font-weight:800}
 #ms button{background:#eceae3;color:#1c1a14;min-height:44px;padding:8px 14px}#ms button[aria-pressed=true]{background:var(--deep);color:#fff}
 #ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
 #ds button{background:none;color:#1c1a14;border-radius:0;border-bottom:1px solid #dcd9cf;padding:10px 4px;display:grid;grid-template-columns:62px 1fr;gap:10px;justify-items:start;text-align:left;font-weight:500}
-#ds b{font-weight:800}#ds button[aria-current=true]{background:var(--sun)}
+#ds b{font-weight:800}#ds i{font-style:normal;color:#1d7a45}#ds button[aria-current=true]{background:var(--sun)}
 #plan :focus-visible{outline-color:var(--deep)}
 </style>
 <section id="plan"><div class="wrap"><h2>O plano completo</h2>
 <p>Segunda a sexta: Antigo e Novo Testamento. Sábado: Antigo Testamento. Domingo: Salmos e Provérbios, leitura mais curta. Toque em um dia para abrir a imagem dele. Versículos: Almeida Revista e Corrigida, 1911.</p>
+<p><b id="prog" role="status"></b><br>Para marcar, toque nos círculos da imagem. Seu controle fica salvo só neste aparelho.</p>
 <div id="ms"></div><div id="ds"></div></div></section>
 <script src="dados.js"></script>
 <script src="app.js"></script></body></html>
