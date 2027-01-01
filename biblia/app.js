@@ -65,13 +65,13 @@ const blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
 const vid=u=>(u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1];
 function som(){const s=song(cur);$('st').textContent=s.a?`${s.t} · ${s.a}`:s.t;if($('yt').getAttribute('href')==s.u)return;$('yt').href=s.u;$('player').innerHTML='';$('play').hidden=!vid(s.u)}
 // tela de quem não é admin: capítulos de hoje, dias pendentes e andamento do ano
-const ler=t=>`<a class="ler" href="${linkNVT(t)}" target="_blank" rel="noopener" aria-label="Ler ${t} na NVT">Ler</a>`;
+const ler=(t,k)=>`<button class="ler" data-ler="${k}" aria-label="Ler ${t}">Ler</button>`;
 const feitos=new Set();let limite=7;
 function membro(){
  const d=dt(hoje),caps=i=>R[i][0].map((c,j)=>[i+'.'+j,c[1],on.has(i+'.'+j)]),n=R.filter((_,i)=>lido(i)).length,hj=caps(hoje),falta=hj.filter(c=>!c[2]).length,foco=document.activeElement?.dataset?.k;
  $('mdia').textContent='Dia '+(hoje+1);$('mdata').textContent=SEM[d.getDay()]+', '+dm(d);
  $('mst').textContent=falta?(falta==1?'Falta 1 capítulo hoje':`Faltam ${falta} capítulos hoje`):'Leitura de hoje concluída';
- const bt=([k,t,ok],st)=>`<div class="${st?'lin':'chip'}"><button data-k="${k}" aria-pressed="${ok}"><i aria-hidden="true">${ok?'✓':''}</i>${st?`<span>${t}<br><em>${ok?'Lido':'Pendente'}</em></span>`:t}</button>${ler(t)}</div>`;
+ const bt=([k,t,ok],st)=>`<div class="${st?'lin':'chip'}"><button data-k="${k}" aria-pressed="${ok}"><i aria-hidden="true">${ok?'✓':''}</i>${st?`<span>${t}<br><em>${ok?'Lido':'Pendente'}</em></span>`:t}</button>${ler(t,k)}</div>`;
  $('mcap').innerHTML=hj.map(c=>bt(c,1)).join('');
  const atras=[];for(let i=0;i<hoje;i++)if(!lido(i)||feitos.has(i))atras.push(i);
  const ab=atras.filter(i=>!lido(i)).length;
@@ -85,7 +85,7 @@ function membro(){
  const a=$('arco'),q=a.getPointAtLength(a.getTotalLength()*(.08+.84*n/365));$('sol').setAttribute('transform',`translate(${q.x} ${q.y})`);
  if(foco)document.querySelector(`#membro [data-k="${foco}"]`)?.focus({preventScroll:true})}
 function marcar(k){const i=+k.split('.')[0];on.has(k)?on.delete(k):on.add(k);if(i<hoje&&lido(i))feitos.add(i);(st.pend??={})[k]=on.has(k);st.lido=[...on];keep();paint();months();enviar()}
-function paint(){if(!st.adm)return st.fone&&membro();som();$('nvt').innerHTML='<p>Ler na NVT</p>'+R[cur][0].map(c=>`<div>${c[1]}${ler(c[1])}</div>`).join('');const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
+function paint(){if(!st.adm)return st.fone&&membro();som();$('nvt').innerHTML='<p>Ler os capítulos</p>'+R[cur][0].map((c,j)=>`<div>${c[1]}${ler(c[1],cur+'.'+j)}</div>`).join('');const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
  $('img').alt=`Dia ${cur+1}: ${R[cur][0].map(r=>r[1]).join('; ')}`;
  $('leg').textContent=text(cur);preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(text(cur));
  if($('hits').children.length!=b.length)$('hits').innerHTML=b.map((_,j)=>`<button data-j="${j}"></button>`).join('');
@@ -144,6 +144,30 @@ $('entrar').onsubmit=async e=>{e.preventDefault();const n=soFone($('fone').value
  catch{$('erro').textContent='Não deu para entrar agora. Confira a internet e tente de novo.'}
  b.disabled=false;b.textContent='Entrar'};
 $('membro').onclick=e=>{const b=e.target.closest('[data-k]');if(b)marcar(b.dataset.k)};
+// leitura dentro do app (Nova Bíblia Viva, um arquivo por livro em nbv/)
+const livros={};let lk=null;
+const livro=c=>livros[c]??=fetch(`nbv/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete livros[c];throw e});
+function montar(t,a,b){let v=a>1?0:1;const e=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+ return t.split('\n').map(l=>{const tipo=l[0];let h='';
+  for(const s of l.slice(1).split(/(?=\{)/)){const m=s.match(/^\{(\d+)[^}]*\}/);if(m)v=+m[1];if(v<a||v>b)continue;h+=m?`<sup>${m[0].slice(1,-1)}</sup>`+e(s.slice(m[0].length)):e(s)}
+  return h.trim()?`<p class="${tipo}">${h.replace(/~(.+?)~/g,'<span class="nd">$1</span>')}</p>`:tipo=='b'&&v>=a&&v<=b?'<div class="b"></div>':''}).join('')}
+const prox=()=>{const[i,j]=lk.split('.').map(Number),n=R[i][0].length;for(let x=1;x<n;x++){const k=i+'.'+(j+x)%n;if(!on.has(k))return k}};
+function botao(){const ok=on.has(lk),p=prox();$('lok').textContent=!ok?'Marcar como lido':p?'Lido ✓ Próximo: '+R[+p.split('.')[0]][0][p.split('.')[1]][1]:'Lido ✓ Concluir';$('lok').classList.toggle('feito',ok)}
+async function abrirLeitor(k){lk=k;const[i,j]=k.split('.'),t=R[i][0][j][1],[c,n,a,b]=onde(t);
+ $('ltit').textContent=t;$('ltxt').innerHTML='<p>Abrindo…</p>';$('lfim').hidden=true;
+ if(!$('leitor').open){$('leitor').showModal();history.pushState({leitor:1},'')}
+ $('lcorpo').scrollTop=0;$('lcorpo').focus();
+ try{const l=await livro(c);if(lk!=k)return;$('ltxt').innerHTML=`<h1>${t}</h1>`+montar(l[n-1],a,b);$('lfim').hidden=false;botao()}
+ catch{if(lk==k)$('ltxt').innerHTML='<p>Não deu para abrir o capítulo. Confira a internet, feche e toque em Ler de novo.</p>'}}
+const fechar=()=>history.state?.leitor?history.back():$('leitor').close();
+addEventListener('popstate',()=>{if($('leitor').open)$('leitor').close()});
+$('leitor').addEventListener('cancel',e=>{e.preventDefault();fechar()});
+$('lfecha').onclick=$('lvolta').onclick=fechar;
+$('lok').onclick=()=>{if(!on.has(lk)){marcar(lk);return botao()}const p=prox();p?abrirLeitor(p):fechar()};
+const letra=d=>{st.tam=Math.min(32,Math.max(16,(st.tam||20)+d));if(d)keep();$('leitor').style.setProperty('--tam',st.tam+'px')};
+$('lmais').onclick=()=>letra(2);$('lmenos').onclick=()=>letra(-2);letra(0);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ler]');if(b)abrirLeitor(b.dataset.ler)});
+if(history.state?.leitor)history.replaceState(null,'');
 $('pmais').onclick=()=>{limite+=14;membro()};
 $('sair').onclick=$('sair2').onclick=async()=>{await enviar();if(Object.keys(st.pend||{}).length&&!confirm('Há marcações que ainda não foram salvas. Sair mesmo assim?'))return;delete st.fone;delete st.adm;st.pend={};receber([]);$('fone').value='';tela();scrollTo(0,0)};
 addEventListener('online',enviar);

@@ -31,7 +31,7 @@ As trocas de nome, versículo, pergunta e música ficam no navegador de quem edi
 
 ## Botão Ler
 
-Abre o capítulo na NVT no YouVersion (`linkNVT` em `dados.js`). O texto da NVT tem direitos autorais: não copiar para o app.
+Abre o capítulo dentro do app, na Nova Bíblia Viva (Biblica Open, 2007), licença CC BY-SA 4.0: manter o crédito no fim da leitura e o `nbv/LICENCA.txt`. Textos em `nbv/`, um JSON por livro. Cada linha começa com o tipo (`p` parágrafo, `q`/`r` poesia, `h` título, `b` espaço), `{n}` é o versículo e `~Senhor~` vai em versalete. A NVT foi pedida, mas tem direitos autorais e não pode ser copiada.
 
 ## Música do dia
 

@@ -1,0 +1,11 @@
+Biblica® Open Nova Bíblia Viva™
+Copyright © 2007, 2010 by Biblica, Inc.
+"Biblica" é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão.
+
+Licença: Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0
+
+A obra original está disponível gratuitamente em www.biblica.com e open.bible.
+Fonte dos arquivos: https://ebible.org/details.php?id=poronbv
+
+O que mudou: o texto foi convertido de USFM para JSON, um arquivo por livro, e as notas de rodapé foram retiradas. As palavras do texto não foram alteradas. Estes arquivos seguem a mesma licença.
