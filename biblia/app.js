@@ -108,7 +108,7 @@ async function enviar(){if(enviando||!st.fone)return;enviando=true;
  enviando=false}
 const receber=l=>{on.clear();l.forEach(k=>on.add(k));for(const[k,v]of Object.entries(st.pend||{}))v?on.add(k):on.delete(k);st.lido=[...on];keep();paint();months()};
 async function buscar(){await enviar();const f=st.fone;try{const l=await rpc('biblia_entrar',{p_fone:f});if(f&&st.fone==f)receber(l)}catch{}}
-function tela(){const d=!!st.fone;$('entrar').hidden=d;$('app').hidden=$('plan').hidden=!d;$('eu').textContent=d?verFone(st.fone):''}
+function tela(){const d=!!st.fone;$('entrar').hidden=d;$('app').hidden=$('plan').hidden=!d;$('eu').textContent=d?verFone(st.fone):'';$('adm').hidden=!st.adm;if(d){const f=st.fone;rpc('biblia_mostra_painel',{p_fone:f}).then(v=>{if(st.fone==f){st.adm=v;keep();$('adm').hidden=!v}},()=>{})}}
 $('fone').oninput=e=>{const n=soFone(e.target.value);if(foneOk(n))e.target.value=verFone(n);$('erro').textContent=''};
 $('entrar').onsubmit=async e=>{e.preventDefault();const n=soFone($('fone').value),b=e.target.querySelector('button');
  if(!foneOk(n)){$('erro').textContent='Confira o número: DDD e 9 dígitos, como (11) 91234-5678.';$('fone').focus();return}
@@ -116,7 +116,7 @@ $('entrar').onsubmit=async e=>{e.preventDefault();const n=soFone($('fone').value
  try{const l=await rpc('biblia_entrar',{p_fone:n,p_lido:[...on]});st.fone=n;st.pend={};receber(l);tela();scrollTo(0,0)}
  catch{$('erro').textContent='Não deu para entrar agora. Confira a internet e tente de novo.'}
  b.disabled=false;b.textContent='Entrar'};
-$('sair').onclick=async()=>{await enviar();if(Object.keys(st.pend||{}).length&&!confirm('Há marcações que ainda não foram salvas. Sair mesmo assim?'))return;delete st.fone;st.pend={};receber([]);$('fone').value='';tela();scrollTo(0,0)};
+$('sair').onclick=async()=>{await enviar();if(Object.keys(st.pend||{}).length&&!confirm('Há marcações que ainda não foram salvas. Sair mesmo assim?'))return;delete st.fone;delete st.adm;st.pend={};receber([]);$('fone').value='';tela();scrollTo(0,0)};
 addEventListener('online',enviar);
 tela();go(cur);if(st.fone)buscar();
 Promise.all([document.fonts.load('800 40px "Alegreya Sans"','Êã1'),document.fonts.load('500 40px "Alegreya Sans"','Êã1')]).then(paint,()=>{});

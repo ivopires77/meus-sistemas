@@ -16,7 +16,7 @@ button{font-weight:800;border:0;background:#ffffff24;color:#fff;cursor:pointer}.
 input,select{width:100%;border:2px solid #ffffff66;background:#083944;color:#fff}label{display:grid;gap:6px;font-weight:800}
 :focus-visible{outline:3px solid #fff2b0;outline-offset:3px}
 .w{max-width:900px;margin:auto;padding:24px 18px}#login{max-width:420px;display:grid;gap:16px}
-#topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#volta{color:#fff2b0;font-weight:800;display:inline-block;padding:12px 8px}#topo{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:12px}
 #res{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;background:#00000038;border-radius:16px;padding:14px 4px}
 #res div{text-align:center;line-height:1.25}#res b{display:block;font-size:34px;line-height:1.1}
 #filtros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -30,7 +30,7 @@ input,select{width:100%;border:2px solid #ffffff66;background:#083944;color:#fff
 <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
 <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
 <p id="erro" role="alert"></p><button class="main">Entrar</button></form>
-<main id="painel" class="w" hidden><div id="topo"><h1>Andamento do grupo</h1><button id="sair">Sair</button></div>
+<main id="painel" class="w" hidden><div id="topo"><h1>Andamento do grupo</h1><span><a id="volta" href="./">Voltar ao app</a> <button id="sair">Sair</button></span></div>
 <div id="res"></div>
 <div id="filtros"><label>Buscar número<input id="busca" type="search" inputmode="tel"></label>
 <label>Ordenar<select id="ordem"><option value="a">Mais atrasados</option><option value="l">Mais lidos</option><option value="v">Último acesso</option></select></label></div>
@@ -50,13 +50,17 @@ function ver(){const q=$('busca').value.replace(/\D/g,''),o=$('ordem').value;
  $('lista').innerHTML=v.map(x=>`<li><a href="https://wa.me/55${x.fone}" target="_blank" rel="noopener">${verFone(x.fone)}</a><span class="e ${x.falta?'at':'ok'}">${x.falta?dias(x.falta)+' em atraso':'Em dia'}</span>
 <small>Leu ${x.n} de 365${x.ult<0?'':` · último dia lido: ${data(x.ult)}`}</small><small>${(x.n/3.65).toFixed(0)}%</small><div class="bar"><i style="width:${x.n/3.65}%"></i></div></li>`).join('')||'<li>Nenhum número encontrado.</li>'}
 async function abrir(t){L=(await rpc('biblia_painel',{},t)).map(calc);$('login').hidden=true;$('painel').hidden=false;ver()}
+// a entrada fica guardada neste aparelho (refresh token), para digitar a senha só uma vez
+const K='biblia-admin';
+async function token(tipo,corpo){const r=await fetch(BANCO.url+'/auth/v1/token?grant_type='+tipo,{method:'POST',headers:{apikey:BANCO.key,'Content-Type':'application/json'},body:JSON.stringify(corpo)});
+ if(r.status==400||r.status==401)throw Error('recusado');if(!r.ok)throw Error('rede');
+ const j=await r.json();localStorage.setItem(K,j.refresh_token);return j.access_token}
+const falha=x=>{if(/recusado|sem permissao/.test(x.message))localStorage.removeItem(K);return x.message};
 $('login').onsubmit=async e=>{e.preventDefault();$('erro').textContent='';const b=e.target.querySelector('button');b.disabled=true;
- try{const r=await fetch(BANCO.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:BANCO.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('senha').value})});
-  if(r.status==400)throw Error('E-mail ou senha incorretos.');if(!r.ok)throw 0;
-  const t=(await r.json()).access_token;sessionStorage.setItem('biblia-admin',t);$('senha').value='';await abrir(t)}
- catch(x){sessionStorage.removeItem('biblia-admin');$('erro').textContent=x.message=='sem permissao'?'Esta conta não é a do organizador.':/^E-mail/.test(x.message)?x.message:'Não deu para entrar agora. Tente de novo.'}
+ try{const t=await token('password',{email:$('email').value.trim(),password:$('senha').value});$('senha').value='';await abrir(t)}
+ catch(x){const m=falha(x);$('erro').textContent=m=='recusado'?'E-mail ou senha incorretos.':m=='sem permissao'?'Esta conta não é a do organizador.':'Não deu para entrar agora. Tente de novo.'}
  b.disabled=false};
-$('sair').onclick=()=>{sessionStorage.removeItem('biblia-admin');location.reload()};
+$('sair').onclick=()=>{localStorage.removeItem(K);location.reload()};
 $('busca').oninput=$('ordem').onchange=ver;
-const t=sessionStorage.getItem('biblia-admin');if(t)abrir(t).catch(()=>sessionStorage.removeItem('biblia-admin'));
+const g=localStorage.getItem(K);if(g)token('refresh_token',{refresh_token:g}).then(abrir).catch(x=>{$('erro').textContent=falha(x)=='recusado'?'Entre de novo, por favor.':'Não deu para abrir agora. Confira a internet.'});
 }</script></body></html>
