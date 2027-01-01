@@ -58,6 +58,34 @@ label{display:grid;gap:6px;font-weight:800}
 <label>Celular com DDD<input id="fone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678"></label>
 <p id="erro" role="alert"></p><button class="main">Entrar</button>
 <small>Não tem senha: quem digitar seu número vê suas leituras.</small></form></section>
+<style>
+#membro{min-height:100svh;background:#fff;color:#1c1a14}
+#ceu{position:relative;background:linear-gradient(var(--sky),var(--hor));color:var(--deep);overflow:hidden}
+#ceu svg{display:block;width:100%;max-height:230px}
+#dia{background:var(--deep);color:#fff;padding:0 18px 24px}#dia>*,#resto>*{max-width:560px;margin-inline:auto}
+#dia h1{font-size:clamp(44px,13vw,60px)}#mdata{font-size:19px}#mst{color:var(--sun);font-weight:800;font-size:19px;margin-top:10px}
+.cap{display:grid;gap:10px;margin-top:16px!important}
+.cap button{display:grid;grid-template-columns:36px 1fr auto;gap:14px;text-align:left;justify-items:start;min-height:64px;padding:10px 16px;background:#fff;color:#1c1a14;font-size:22px;border-radius:14px;width:100%}
+.cap i,.chips i{box-sizing:border-box;width:34px;height:34px;border:4px solid var(--deep);border-radius:50%;display:grid;place-items:center;font:800 20px/1 sans-serif;color:#fff}
+.cap em{font:800 16px/1.2 "Alegreya Sans","Segoe UI",sans-serif;color:#a3231f}
+[aria-pressed=true]>i{background:#1d6a3c;border-color:#1d6a3c}.cap [aria-pressed=true] em{color:#1d6a3c}
+#resto{padding:28px 18px 36px}#resto p{color:#4a473d}#resto section+section{margin-top:36px}
+#resto h2 span{color:#a3231f}
+#pds{list-style:none;padding:0;margin:12px 0 0}#pds li{border-top:1px solid #dcd9cf;padding:14px 0}#pds b{font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{background:#eceae3;color:#1c1a14;min-height:46px;padding:8px 14px 8px 10px;gap:8px}.chips i{width:24px;height:24px;border-width:3px;font-size:14px}
+#pmais{background:#eceae3;color:#1c1a14;width:100%}
+#barra{height:16px;border-radius:8px;background:#eceae3;overflow:hidden;margin:12px 0 20px}#barra i{display:block;height:100%;background:#1d6a3c}
+#mms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}#mms div{font-size:15px;line-height:1.3;color:#4a473d}#mms b{display:block;color:#1c1a14;font-size:17px}#mms u{display:block;height:6px;border-radius:3px;background:#eceae3;overflow:hidden;margin-top:4px}#mms u i{display:block;height:100%;background:#1d6a3c}
+#conta{margin-top:32px!important;border-top:1px solid #dcd9cf;padding-top:12px}#sair2{background:none;color:#1c1a14;padding:0 4px;min-height:44px;text-decoration:underline}
+#resto :focus-visible{outline-color:var(--deep)}
+</style>
+<main id="membro" hidden>
+<div id="ceu"><svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path id="arco" d="M30 128Q195 -62 360 128" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 9"/><g id="sol"><circle r="26" fill="var(--sun)" opacity=".4"/><circle r="17" fill="var(--sun)"/></g><path d="M0 118C70 84 130 108 195 122S320 88 390 108V150H0Z" fill="var(--morro)"/><path d="M0 138C90 112 160 146 235 134S340 122 390 128V151H0Z" fill="var(--deep)"/></svg></div>
+<div id="dia"><h1 id="mdia"></h1><p id="mdata"></p><p id="mst" role="status"></p><div id="mcap" class="cap"></div></div>
+<div id="resto"><section><h2 id="pt"></h2><p id="pp"></p><ul id="pds"></ul><button id="pmais">Mostrar mais dias</button></section>
+<section><h2>Seu ano</h2><p id="ano"></p><div id="barra"><i></i></div><div id="mms"></div></section>
+<p id="conta">Você entrou com <span id="eu2"></span>. <button id="sair2">Trocar número</button></p></div>
+</main>
 <main class="wrap" id="app" hidden><div id="top">
 <div><a id="adm" class="btn main" href="admin.html" hidden>Admin: ver andamento do grupo</a><div id="nav"><button id="prev" aria-label="Dia anterior">‹</button><button id="today">Ir para hoje</button><button id="next" aria-label="Próximo dia">›</button></div>
 <div id="card"><img id="img" alt=""><div id="hits"></div></div>

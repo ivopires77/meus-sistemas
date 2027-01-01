@@ -39,6 +39,7 @@ O botão "Ouvir aqui" abre o player do YouTube dentro do app. Se o dono do víde
 
 - A pessoa entra só com o celular (DDD + 9 dígitos), sem senha. Quem digitar o número vê e muda as leituras dele: decisão do Ivo.
 - Banco: Supabase do Cifras do Louvor, tabela `biblia_leitores` (telefone, leituras marcadas, datas). A tabela é fechada; o app só usa as funções `biblia_entrar` e `biblia_marcar` (`banco.js`).
+- Duas telas: o telefone do admin (`biblia_admins`) vê o app completo (imagem, legenda, música, plano). Os demais veem só os capítulos do dia, os dias pendentes e o andamento do ano (`membro()` em `app.js`).
 - As marcações também ficam no aparelho (`biblia12`). Sem internet, esperam em `pend` e são enviadas depois.
 - `admin.html`: andamento de cada número. Entra com a conta do Cifras do Ivo, liberada em `biblia_admins`, e fica guardada no aparelho. O botão "Admin: ver andamento do grupo" só aparece para o telefone cadastrado nessa tabela; o telefone sozinho não abre o painel. "Atrasado" conta os dias não lidos até ontem.
 - A imagem enviada ao grupo vai sempre sem marcações.
