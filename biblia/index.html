@@ -37,6 +37,7 @@ label{display:grid;gap:6px;font-weight:800}
 #card button:focus-visible{outline-color:var(--deep)}
 #som{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#00000038;border-radius:16px;padding:16px;margin-top:16px}#som p,#player{grid-column:1/-1}#st{font-weight:800;font-size:20px;line-height:1.2}#player:empty{display:none}#play[hidden]+a{grid-column:1/-1}
 #player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+#adm{display:flex;margin-bottom:12px}
 #nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin-bottom:12px}
 #nav button{padding:8px}
 #side{display:grid;gap:16px;align-content:start}
@@ -58,10 +59,10 @@ label{display:grid;gap:6px;font-weight:800}
 <p id="erro" role="alert"></p><button class="main">Entrar</button>
 <small>Não tem senha: quem digitar seu número vê suas leituras.</small></form></section>
 <main class="wrap" id="app" hidden><div id="top">
-<div><div id="nav"><button id="prev" aria-label="Dia anterior">‹</button><button id="today">Ir para hoje</button><button id="next" aria-label="Próximo dia">›</button></div>
+<div><a id="adm" class="btn main" href="admin.html" hidden>Admin: ver andamento do grupo</a><div id="nav"><button id="prev" aria-label="Dia anterior">‹</button><button id="today">Ir para hoje</button><button id="next" aria-label="Próximo dia">›</button></div>
 <div id="card"><img id="img" alt=""><div id="hits"></div></div>
 <section id="som" aria-label="Música do dia"><p>Música do dia<br><b id="st"></b></p><div id="player"></div><button id="play" class="main">▶ Ouvir aqui</button><a id="yt" class="btn" target="_blank" rel="noopener">Abrir no YouTube</a></section></div>
-<div id="side"><a id="adm" class="btn" href="admin.html" hidden>Ver andamento do grupo</a><h1>Bíblia em 12 meses</h1>
+<div id="side"><h1>Bíblia em 12 meses</h1>
 <p>Ao enviar a imagem, a legenda com o link da música já fica copiada. É só colar no WhatsApp.</p>
 <div id="acts"><button id="share" class="main">Enviar imagem no WhatsApp</button><button id="save">Salvar imagem</button><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">Mandar só o texto</a></div>
 <p id="msg" role="status"></p>
