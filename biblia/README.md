@@ -33,6 +33,8 @@ As trocas de nome, versículo, pergunta e música ficam no navegador de quem edi
 
 O botão "Ouvir aqui" abre o player do YouTube dentro do app. Se o dono do vídeo não permitir, usar "Abrir no YouTube".
 
+- Cada capítulo é uma leitura separada, com o seu círculo. `PLANO` guarda os trechos ("Gênesis 1 e 2") e o fim de `dados.js` separa os capítulos.
+
 ## Login e controle de leitura
 
 - A pessoa entra só com o celular (DDD + 9 dígitos), sem senha. Quem digitar o número vê e muda as leituras dele: decisão do Ivo.

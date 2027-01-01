@@ -11,6 +11,9 @@ hoje=Math.min(364,Math.max(0,Math.round((Date.UTC(now.getFullYear(),now.getMonth
 dm=d=>(d.getDate()==1?'1º':d.getDate())+' de '+MES[d.getMonth()];
 let st={nome:'Bíblia em 12 meses',rec:{},q:{},mus:{}},on=new Set(),cur=hoje,mes=dt(cur).getMonth(),boxes=[],pronta=null;
 try{const s=JSON.parse(localStorage.getItem('biblia12'));if(s&&s.rec&&s.q){st=s;st.mus=s.mus||{};if(/^Feliz Ano Novo! A jornada/.test(st.rec[0]))delete st.rec[0]}}catch{}
+// marcações feitas quando o trecho inteiro era um círculo só: valem para todos os capítulos dele
+if(!st.v){const conv=k=>{const[i,j]=k.split('.');return R[i][0].flatMap((c,n)=>c[2]==j?[i+'.'+n]:[])};
+ st.lido=(st.lido||[]).flatMap(conv);st.pend=Object.fromEntries(Object.entries(st.pend||{}).flatMap(([k,v])=>conv(k).map(n=>[n,v])));st.v=2}
 on=new Set(st.lido||[]);
 const lido=i=>R[i][0].every((_,j)=>on.has(i+'.'+j));
 const keep=()=>{try{localStorage.setItem('biblia12',JSON.stringify(st))}catch{}};
@@ -37,14 +40,17 @@ function draw(i,marks){
  if(vr){x.font=F(800,34);const rw=x.measureText(vr).width;x.font=F(500,vs);if(x.measureText(vl.at(-1)).width+rw+24>960)ve+=46;x.font=F(800,34);x.fillStyle='#fff';x.textAlign='right';x.fillText(vr,1020,ve);x.textAlign='left'}
  const y0=ve+36;x.fillStyle='#fff';x.fillRect(0,y0,1080,1440-y0);
  let y=y0+30;const bx=[];
- r.forEach(([k,t],j)=>{
-  let L=[t];fit(t,800,76,800);if(parseInt(x.font.split(' ')[1])<54){const a=t.split(' + '),m=Math.ceil(a.length/2);L=[a.slice(0,m).join(' + ')+' +',a.slice(m).join(' + ')];fit(L[0].length>L[1].length?L[0]:L[1],800,60,800)}
-  const s=parseInt(x.font.split(' ')[1]),h=L.length>1?190:138;
-  x.fillStyle='#1c1a14';L.forEach((l,n)=>x.fillText(l,196,y+98+n*(s+2)));
-  x.font=F(500,34);x.fillStyle='#5b574b';x.fillText(T[k],198,y+28);
-  const cy=y+h/2-6;x.lineWidth=8;x.strokeStyle=p[4];x.beginPath();x.arc(112,cy,50,0,7);x.stroke();
-  if(marks&&marks.has(i+'.'+j)){x.strokeStyle='#e5283f';x.lineWidth=20;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(78,cy-4);x.quadraticCurveTo(96,cy+14,108,cy+34);x.quadraticCurveTo(128,cy-30,182,cy-66);x.stroke()}
-  bx.push([y,h]);y+=h+14});
+ // até 2 capítulos: um por linha, grande. Mais que isso: duas colunas, agrupadas por testamento
+ const grande=r.length<3,grupos=[...new Set(r.map(c=>c[0]))].map(k=>[k,r.flatMap((c,j)=>c[0]==k?[[c[1],j]]:[])]);
+ const alt=grande?138:Math.min(104,Math.floor((1346-y-100-grupos.length*46)/grupos.reduce((n,g)=>n+Math.ceil(g[1].length/2),0)));
+ const item=(t,j,X,Y,W,raio,tam,bx0)=>{const cy=Y,cx=X+raio+2;
+  fit(t,800,tam,W-raio*2-40);x.fillStyle='#1c1a14';x.fillText(t,X+raio*2+(grande?36:22),cy+tam*.34);
+  x.lineWidth=grande?8:6;x.strokeStyle=p[4];x.beginPath();x.arc(cx,cy,raio,0,7);x.stroke();
+  if(marks&&marks.has(i+'.'+j)){const q=raio/50;x.strokeStyle='#e5283f';x.lineWidth=20*q;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(cx-34*q,cy-4*q);x.quadraticCurveTo(cx-16*q,cy+14*q,cx-4*q,cy+34*q);x.quadraticCurveTo(cx+16*q,cy-30*q,cx+70*q,cy-66*q);x.stroke();x.lineCap='butt'}
+  bx[j]=bx0};
+ for(const[k,cs]of grupos){x.fillStyle='#5b574b';x.font=F(500,34);
+  if(grande)cs.forEach(([t,j])=>{x.fillStyle='#5b574b';x.font=F(500,34);x.fillText(T[k],196,y+28);item(t,j,60,y+72,960,50,76,[32,y,1016,138]);y+=152});
+  else{x.fillText(T[k],60,y+30);y+=46;cs.forEach(([t,j],n)=>{const X=60+n%2*490,Y=y+(n>>1)*alt;item(t,j,X,Y+alt/2,470,Math.min(34,alt*.36),48,[X-20,Y,486,alt])});y+=Math.ceil(cs.length/2)*alt}}
  y+=2;x.fillStyle=p[1]+'66';x.fillRect(0,y,1080,1440-y);
  fit(ask(i),800,46,960);x.fillStyle=p[4];x.fillText(ask(i),60,y+64);
  x.strokeStyle=p[4]+'70';x.lineWidth=3;x.setLineDash([3,11]);x.lineCap='round';for(let l=y+148;l<1326;l+=78){x.beginPath();x.moveTo(60,l);x.lineTo(1020,l);x.stroke()}x.setLineDash([]);
@@ -62,9 +68,9 @@ function paint(){som();const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/p
  $('img').alt=`Dia ${cur+1}: ${R[cur][0].map(r=>r[1]).join('; ')}`;
  $('leg').textContent=text(cur);preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(text(cur));
  if($('hits').children.length!=b.length)$('hits').innerHTML=b.map((_,j)=>`<button data-j="${j}"></button>`).join('');
- b.forEach(([y,h],j)=>{const e=$('hits').children[j],k=cur+'.'+j;e.style.top=y/14.4+'%';e.style.height=h/14.4+'%';e.setAttribute('aria-label','Marcar '+R[cur][0][j][1]);e.setAttribute('aria-pressed',on.has(k))})}
+ b.forEach(([l,y,w,h],j)=>{const e=$('hits').children[j],k=cur+'.'+j;e.style.left=l/10.8+'%';e.style.width=w/10.8+'%';e.style.top=y/14.4+'%';e.style.height=h/14.4+'%';e.setAttribute('aria-label','Marcar '+R[cur][0][j][1]);e.setAttribute('aria-pressed',on.has(k))})}
 function months(){const n=R.filter((_,i)=>lido(i)).length;$('prog').textContent=`Você leu ${n} de 365 dias`;$('ms').innerHTML=MES.map((m,j)=>`<button data-m="${j}" aria-pressed="${j==mes}">${m[0].toUpperCase()+m.slice(1,3)}</button>`).join('');
- $('ds').innerHTML=R.map((r,i)=>dt(i).getMonth()==mes?`<button data-i="${i}" aria-current="${i==cur}"><b>${dt(i).getDate()} ${SEM[dt(i).getDay()].slice(0,3).toLowerCase()}${lido(i)?' <i role="img" aria-label="lido">✓</i>':''}</b><span>${r[0].map(a=>a[1]).join('<br>')}</span></button>`:'').join('')}
+ $('ds').innerHTML=R.map((r,i)=>dt(i).getMonth()==mes?`<button data-i="${i}" aria-current="${i==cur}"><b>${dt(i).getDate()} ${SEM[dt(i).getDay()].slice(0,3).toLowerCase()}${lido(i)?' <i role="img" aria-label="lido">✓</i>':''}</b><span>${r[0].map(a=>a[1]).join(' · ')}</span></button>`:'').join('')}
 function go(i){cur=Math.min(364,Math.max(0,i));mes=dt(cur).getMonth();const p=C[mes],s=document.documentElement.style;s.setProperty('--deep',p[4]);s.setProperty('--sky',p[0]);s.setProperty('--sun',p[2]);document.querySelector('meta[name=theme-color]').content=p[4];
  $('nome').value=st.nome;$('recado').value=st.rec[cur]||V[cur][0];drawMus();$('perg').value=ask(cur);$('prev').disabled=!cur;$('next').disabled=cur==364;$('today').textContent=cur==hoje?'Hoje':'Voltar para hoje';$('msg').textContent='';
  $('lote').textContent=`Baixar 14 dias de uma vez, a partir de ${dt(cur).getDate()}/${mes+1} (ZIP)`;paint();months()}
