@@ -65,17 +65,18 @@ const blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
 const vid=u=>(u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1];
 function som(){const s=song(cur);$('st').textContent=s.a?`${s.t} · ${s.a}`:s.t;if($('yt').getAttribute('href')==s.u)return;$('yt').href=s.u;$('player').innerHTML='';$('play').hidden=!vid(s.u)}
 // tela de quem não é admin: capítulos de hoje, dias pendentes e andamento do ano
+const ler=t=>`<a class="ler" href="${linkNVT(t)}" target="_blank" rel="noopener" aria-label="Ler ${t} na NVT">Ler</a>`;
 const feitos=new Set();let limite=7;
 function membro(){
  const d=dt(hoje),caps=i=>R[i][0].map((c,j)=>[i+'.'+j,c[1],on.has(i+'.'+j)]),n=R.filter((_,i)=>lido(i)).length,hj=caps(hoje),falta=hj.filter(c=>!c[2]).length,foco=document.activeElement?.dataset?.k;
  $('mdia').textContent='Dia '+(hoje+1);$('mdata').textContent=SEM[d.getDay()]+', '+dm(d);
  $('mst').textContent=falta?(falta==1?'Falta 1 capítulo hoje':`Faltam ${falta} capítulos hoje`):'Leitura de hoje concluída';
- const bt=([k,t,ok],st)=>`<button data-k="${k}" aria-pressed="${ok}"><i aria-hidden="true">${ok?'✓':''}</i>${t}${st?`<em>${ok?'Lido':'Pendente'}</em>`:''}</button>`;
+ const bt=([k,t,ok],st)=>`<div class="${st?'lin':'chip'}"><button data-k="${k}" aria-pressed="${ok}"><i aria-hidden="true">${ok?'✓':''}</i>${st?`<span>${t}<br><em>${ok?'Lido':'Pendente'}</em></span>`:t}</button>${ler(t)}</div>`;
  $('mcap').innerHTML=hj.map(c=>bt(c,1)).join('');
  const atras=[];for(let i=0;i<hoje;i++)if(!lido(i)||feitos.has(i))atras.push(i);
  const ab=atras.filter(i=>!lido(i)).length;
  $('pt').innerHTML=ab?`Pendentes <span>${ab==1?'1 dia':ab+' dias'}</span>`:'Nenhum dia atrasado';
- $('pp').textContent=ab?'Toque no capítulo quando terminar de ler.':'Você está em dia com os dias anteriores.';
+ $('pp').textContent=ab?'Toque no círculo quando terminar de ler.':'Você está em dia com os dias anteriores.';
  $('pds').innerHTML=atras.slice(0,limite).map(i=>`<li><b>Dia ${i+1}</b> · ${SEM[dt(i).getDay()].toLowerCase()}, ${dm(dt(i))}<div class="chips">${caps(i).map(c=>bt(c)).join('')}</div></li>`).join('');
  $('pmais').hidden=atras.length<=limite;
  $('ano').textContent=`Você leu ${n} de 365 dias (${n&&n<4?'menos de 1':Math.floor(n/3.65)}%)`;$('barra').firstChild.style.width=n/3.65+'%';
@@ -84,7 +85,7 @@ function membro(){
  const a=$('arco'),q=a.getPointAtLength(a.getTotalLength()*(.08+.84*n/365));$('sol').setAttribute('transform',`translate(${q.x} ${q.y})`);
  if(foco)document.querySelector(`#membro [data-k="${foco}"]`)?.focus({preventScroll:true})}
 function marcar(k){const i=+k.split('.')[0];on.has(k)?on.delete(k):on.add(k);if(i<hoje&&lido(i))feitos.add(i);(st.pend??={})[k]=on.has(k);st.lido=[...on];keep();paint();months();enviar()}
-function paint(){if(!st.adm)return st.fone&&membro();som();const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
+function paint(){if(!st.adm)return st.fone&&membro();som();$('nvt').innerHTML='<p>Ler na NVT</p>'+R[cur][0].map(c=>`<div>${c[1]}${ler(c[1])}</div>`).join('');const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
  $('img').alt=`Dia ${cur+1}: ${R[cur][0].map(r=>r[1]).join('; ')}`;
  $('leg').textContent=text(cur);preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(text(cur));
  if($('hits').children.length!=b.length)$('hits').innerHTML=b.map((_,j)=>`<button data-j="${j}"></button>`).join('');

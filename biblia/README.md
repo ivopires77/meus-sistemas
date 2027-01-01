@@ -29,6 +29,10 @@ Endereço: https://biblia12meses.vercel.app (Vercel, pasta raiz `biblia`, public
 
 As trocas de nome, versículo, pergunta e música ficam no navegador de quem editou (`localStorage`, chave `biblia12`). Não passam de um aparelho para outro.
 
+## Botão Ler
+
+Abre o capítulo na NVT no YouVersion (`linkNVT` em `dados.js`). O texto da NVT tem direitos autorais: não copiar para o app.
+
 ## Música do dia
 
 O botão "Ouvir aqui" abre o player do YouTube dentro do app. Se o dono do vídeo não permitir, usar "Abrir no YouTube".
