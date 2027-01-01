@@ -31,7 +31,9 @@ As trocas de nome, versículo, pergunta e música ficam no navegador de quem edi
 
 ## Botão Ler
 
-Abre o capítulo dentro do app, na Nova Bíblia Viva (Biblica Open, 2007), licença CC BY-SA 4.0: manter o crédito no fim da leitura e o `nbv/LICENCA.txt`. Textos em `nbv/`, um JSON por livro. Cada linha começa com o tipo (`p` parágrafo, `q`/`r` poesia, `h` título, `b` espaço), `{n}` é o versículo e `~Senhor~` vai em versalete. A NVT foi pedida, mas tem direitos autorais e não pode ser copiada.
+Abre o capítulo dentro do app, na Bíblia Livre (2018), licença CC BY 3.0 BR: manter o crédito no fim da leitura e o `textos/LICENCA.txt`. Um JSON por livro em `textos/`. Cada linha começa com o tipo (`p` parágrafo, `q`/`r` poesia, `h` título, `b` espaço), `{n}` é o versículo e `~Senhor~` vai em versalete.
+
+NVT e NTLH foram pedidas, mas têm direitos autorais: só entram com autorização da Mundo Cristão ou da SBB. O Ivo não quis a Nova Bíblia Viva.
 
 ## Música do dia
 

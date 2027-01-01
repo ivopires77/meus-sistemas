@@ -144,9 +144,9 @@ $('entrar').onsubmit=async e=>{e.preventDefault();const n=soFone($('fone').value
  catch{$('erro').textContent='Não deu para entrar agora. Confira a internet e tente de novo.'}
  b.disabled=false;b.textContent='Entrar'};
 $('membro').onclick=e=>{const b=e.target.closest('[data-k]');if(b)marcar(b.dataset.k)};
-// leitura dentro do app (Nova Bíblia Viva, um arquivo por livro em nbv/)
+// leitura dentro do app (Bíblia Livre, um arquivo por livro em textos/)
 const livros={};let lk=null;
-const livro=c=>livros[c]??=fetch(`nbv/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete livros[c];throw e});
+const livro=c=>livros[c]??=fetch(`textos/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete livros[c];throw e});
 function montar(t,a,b){let v=a>1?0:1;const e=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
  return t.split('\n').map(l=>{const tipo=l[0];let h='';
   for(const s of l.slice(1).split(/(?=\{)/)){const m=s.match(/^\{(\d+)[^}]*\}/);if(m)v=+m[1];if(v<a||v>b)continue;h+=m?`<sup>${m[0].slice(1,-1)}</sup>`+e(s.slice(m[0].length)):e(s)}

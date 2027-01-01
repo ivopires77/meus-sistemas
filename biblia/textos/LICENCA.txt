@@ -1,0 +1,10 @@
+Bíblia Livre, fevereiro de 2018
+Copyright © Diego Santos, Mario Sérgio e Marco Teles
+http://sites.google.com/site/biblialivre/
+
+Licença: Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR)
+http://creativecommons.org/licenses/by/3.0/br/
+
+Fonte dos arquivos: https://ebible.org/details.php?id=porbr2018
+
+O que mudou: o texto foi convertido de USFM para JSON, um arquivo por livro, e foram retiradas as notas de rodapé, as referências cruzadas e a marcação das palavras acrescentadas pelos tradutores. As palavras do texto não foram alteradas. O número de Marcos 5:19, que faltava, foi incluído, e o de Atos 28:29, sem texto nesta edição, foi omitido.
