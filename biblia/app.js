@@ -66,6 +66,7 @@ const vid=u=>(u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/)|
 function som(){const s=song(cur);$('st').textContent=s.a?`${s.t} · ${s.a}`:s.t;if($('yt').getAttribute('href')==s.u)return;$('yt').href=s.u;$('player').innerHTML='';$('play').hidden=!vid(s.u)}
 // tela de quem não é admin: capítulos de hoje, dias pendentes e andamento do ano
 const ler=(t,k)=>`<button class="ler" data-ler="${k}" aria-label="Ler ${t}">Ler</button>`;
+const rotulo=i=>'Anotações do dia'+(temNota(st.fone,i)?' ✓':'');
 const feitos=new Set();let limite=7;
 function membro(){
  const d=dt(hoje),caps=i=>R[i][0].map((c,j)=>[i+'.'+j,c[1],on.has(i+'.'+j)]),n=R.filter((_,i)=>lido(i)).length,hj=caps(hoje),falta=hj.filter(c=>!c[2]).length,foco=document.activeElement?.dataset?.k;
@@ -73,11 +74,12 @@ function membro(){
  $('mst').textContent=falta?(falta==1?'Falta 1 capítulo hoje':`Faltam ${falta} capítulos hoje`):'Leitura de hoje concluída';
  const bt=([k,t,ok],st)=>`<div class="${st?'lin':'chip'}"><button data-k="${k}" aria-pressed="${ok}"><i aria-hidden="true">${ok?'✓':''}</i>${st?`<span>${t}<br><em>${ok?'Lido':'Pendente'}</em></span>`:t}</button>${ler(t,k)}</div>`;
  $('mcap').innerHTML=hj.map(c=>bt(c,1)).join('');
+ $('mnota').dataset.nota=hoje;$('mnota').textContent=rotulo(hoje);
  const atras=[];for(let i=0;i<hoje;i++)if(!lido(i)||feitos.has(i))atras.push(i);
  const ab=atras.filter(i=>!lido(i)).length;
  $('pt').innerHTML=ab?`Pendentes <span>${ab==1?'1 dia':ab+' dias'}</span>`:'Nenhum dia atrasado';
  $('pp').textContent=ab?'Toque no círculo quando terminar de ler.':'Você está em dia com os dias anteriores.';
- $('pds').innerHTML=atras.slice(0,limite).map(i=>`<li><b>Dia ${i+1}</b> · ${SEM[dt(i).getDay()].toLowerCase()}, ${dm(dt(i))}<div class="chips">${caps(i).map(c=>bt(c)).join('')}</div></li>`).join('');
+ $('pds').innerHTML=atras.slice(0,limite).map(i=>`<li><b>Dia ${i+1}</b> · ${SEM[dt(i).getDay()].toLowerCase()}, ${dm(dt(i))}<div class="chips">${caps(i).map(c=>bt(c)).join('')}</div><button class="nota" data-nota="${i}">${rotulo(i)}</button></li>`).join('');
  $('pmais').hidden=atras.length<=limite;
  $('ano').textContent=`Você leu ${n} de 365 dias (${n&&n<4?'menos de 1':Math.floor(n/3.65)}%)`;$('barra').firstChild.style.width=n/3.65+'%';
  $('mms').innerHTML=MES.map((m,j)=>{const ds=R.map((_,i)=>i).filter(i=>dt(i).getMonth()==j),l=ds.filter(lido).length;return`<div><b>${m[0].toUpperCase()+m.slice(1,3)}</b>${l} de ${ds.length}<u><i style="width:${100*l/ds.length}%"></i></u></div>`}).join('');
@@ -85,7 +87,7 @@ function membro(){
  const a=$('arco'),q=a.getPointAtLength(a.getTotalLength()*(.08+.84*n/365));$('sol').setAttribute('transform',`translate(${q.x} ${q.y})`);
  if(foco)document.querySelector(`#membro [data-k="${foco}"]`)?.focus({preventScroll:true})}
 function marcar(k){const i=+k.split('.')[0];on.has(k)?on.delete(k):on.add(k);if(i<hoje&&lido(i))feitos.add(i);(st.pend??={})[k]=on.has(k);st.lido=[...on];keep();paint();months();enviar()}
-function paint(){if(!st.adm)return st.fone&&membro();som();$('nvt').innerHTML='<p>Ler os capítulos</p>'+R[cur][0].map((c,j)=>`<div>${c[1]}${ler(c[1],cur+'.'+j)}</div>`).join('');const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
+function paint(){if(!st.adm)return st.fone&&membro();som();$('nvt').innerHTML='<p>Ler os capítulos</p>'+R[cur][0].map((c,j)=>`<div>${c[1]}${ler(c[1],cur+'.'+j)}</div>`).join('')+`<button class="nota" data-nota="${cur}">${rotulo(cur)}</button>`;const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
  $('img').alt=`Dia ${cur+1}: ${R[cur][0].map(r=>r[1]).join('; ')}`;
  $('leg').textContent=text(cur);preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(text(cur));
  if($('hits').children.length!=b.length)$('hits').innerHTML=b.map((_,j)=>`<button data-j="${j}"></button>`).join('');
@@ -160,14 +162,16 @@ async function abrirLeitor(k){lk=k;const[i,j]=k.split('.'),t=R[i][0][j][1],[c,n,
  try{const l=await livro(c);if(lk!=k)return;$('ltxt').innerHTML=`<h1>${t}</h1>`+montar(l[n-1],a,b);$('lfim').hidden=false;botao()}
  catch{if(lk==k)$('ltxt').innerHTML='<p>Não deu para abrir o capítulo. Confira a internet, feche e toque em Ler de novo.</p>'}}
 const fechar=()=>history.state?.leitor?history.back():$('leitor').close();
-addEventListener('popstate',()=>{if($('leitor').open)$('leitor').close()});
+addEventListener('popstate',e=>{if($('leitor').open&&!e.state?.leitor)$('leitor').close()});
+$('lnota').onclick=()=>abrirNotas(st.fone,+lk.split('.')[0]);
+addEventListener('notas',()=>{if(st.fone)paint()});
 $('leitor').addEventListener('cancel',e=>{e.preventDefault();fechar()});
 $('lfecha').onclick=$('lvolta').onclick=fechar;
 $('lok').onclick=()=>{if(!on.has(lk)){marcar(lk);return botao()}const p=prox();p?abrirLeitor(p):fechar()};
 const letra=d=>{st.tam=Math.min(32,Math.max(16,(st.tam||20)+d));if(d)keep();$('leitor').style.setProperty('--tam',st.tam+'px')};
 $('lmais').onclick=()=>letra(2);$('lmenos').onclick=()=>letra(-2);letra(0);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ler]');if(b)abrirLeitor(b.dataset.ler)});
-if(history.state?.leitor)history.replaceState(null,'');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ler]');if(b)abrirLeitor(b.dataset.ler);const n=e.target.closest('[data-nota]');if(n)abrirNotas(st.fone,+n.dataset.nota)});
+if(history.state?.leitor||history.state?.notas)history.replaceState(null,'');
 document.querySelectorAll('.ajuda').forEach(b=>b.onclick=()=>abrirGuia(st.fone&&st.adm,st.fone));
 $('pmais').onclick=()=>{limite+=14;membro()};
 $('sair').onclick=$('sair2').onclick=async()=>{await enviar();if(Object.keys(st.pend||{}).length&&!confirm('Há marcações que ainda não foram salvas. Sair mesmo assim?'))return;delete st.fone;delete st.adm;st.pend={};receber([]);$('fone').value='';tela();scrollTo(0,0)};

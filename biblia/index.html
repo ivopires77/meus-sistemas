@@ -86,7 +86,7 @@ label{display:grid;gap:6px;font-weight:800}
 </style>
 <main id="membro" hidden>
 <div id="ceu"><button class="ajuda">Como funciona</button><svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path id="arco" d="M30 128Q195 -62 360 128" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 9"/><g id="sol"><circle r="26" fill="var(--sun)" opacity=".4"/><circle r="17" fill="var(--sun)"/></g><path d="M0 118C70 84 130 108 195 122S320 88 390 108V150H0Z" fill="var(--morro)"/><path d="M0 138C90 112 160 146 235 134S340 122 390 128V151H0Z" fill="var(--deep)"/></svg></div>
-<div id="dia"><h1 id="mdia"></h1><p id="mdata"></p><p id="mst" role="status"></p><div id="mcap" class="cap"></div></div>
+<div id="dia"><h1 id="mdia"></h1><p id="mdata"></p><p id="mst" role="status"></p><div id="mcap" class="cap"></div><button id="mnota" class="nota"></button></div>
 <div id="resto"><section><h2 id="pt"></h2><p id="pp"></p><ul id="pds"></ul><button id="pmais">Mostrar mais dias</button></section>
 <section><h2>Seu ano</h2><p id="ano"></p><div id="barra"><i></i></div><div id="mms"></div></section>
 <p id="conta">Você entrou com <span id="eu2"></span>. <button id="sair2">Trocar número</button></p></div>
@@ -130,7 +130,7 @@ label{display:grid;gap:6px;font-weight:800}
 #lcorpo{overflow-y:auto;overscroll-behavior:contain;padding:24px 20px calc(40px + env(safe-area-inset-bottom));outline:0}#lcorpo>*{max-width:36em;margin-inline:auto}
 #ltxt{font-size:var(--tam,20px);line-height:1.6}#ltxt h1{font-size:1.7em;margin-bottom:.5em}#ltxt p{max-width:none;margin-bottom:.8em}#ltxt .q{padding-left:1em;margin-bottom:.15em}#ltxt .r{padding-left:2em;margin-bottom:.15em}#ltxt .h{font-weight:800;color:#4a473d}#ltxt .b{height:.6em}
 #ltxt sup{font-size:.62em;font-weight:800;color:#8a3b12;margin-right:.25em;line-height:0}#ltxt .nd{font-variant-caps:small-caps}
-#lfim{display:grid;gap:10px;margin-top:24px!important}#lfim .main{min-height:56px;font-size:19px;background:var(--deep);color:#fff}#lfim .main.feito{background:#1d6a3c}#lvolta{background:#eceae3;color:#1c1a14}
+#lfim{display:grid;gap:10px;margin-top:24px!important}#lfim .main{min-height:56px;font-size:19px;background:var(--deep);color:#fff}#lfim .main.feito{background:#1d6a3c}#lvolta,#lnota{background:#eceae3;color:#1c1a14}
 #lcred{font-size:14px;line-height:1.45;color:#5b574b;margin-top:28px!important}#lcred a{color:inherit}#leitor #lcorpo :focus-visible{outline-color:var(--deep)}
 </style>
 <style>
@@ -152,10 +152,29 @@ label{display:grid;gap:6px;font-weight:800}
 #guia #gcorpo :focus-visible{outline-color:var(--deep)}
 </style>
 <dialog id="guia" aria-labelledby="gtit"><div id="gtop"><button id="gmenu" hidden>Menu</button><b id="gtit">Como funciona</b><button id="gfecha">Fechar</button></div><div id="gcorpo" tabindex="-1"></div></dialog>
+<style>
+#dia .nota{display:flex;width:100%;margin-top:12px;min-height:56px;font-size:19px}#pds .nota{background:none;color:#1c1a14;min-height:44px;padding:0 4px;margin-top:6px;text-decoration:underline}#nvt .nota{margin-top:6px}
+#notas{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;border:0;margin:0;padding:0;background:#fff;color:#1c1a14}
+#notas[open]{display:grid;grid-template-rows:auto 1fr}#notas::backdrop{background:#fff}body:has(#notas[open]){overflow:hidden}
+#ntop{display:flex;gap:8px;align-items:center;background:var(--deep);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}#ntop b{flex:1;font-weight:800;font-size:19px;text-align:center}#ntop button{min-height:44px;padding:8px 12px}
+#ncorpo{overflow-y:auto;overscroll-behavior:contain;padding:24px 18px calc(40px + env(safe-area-inset-bottom));outline:0}#ncorpo>*{max-width:560px;margin-inline:auto}
+#ndata::first-letter{text-transform:uppercase}#ndata{color:#4a473d}#ncaps{font-weight:800;font-size:21px;line-height:1.25;margin-top:2px}
+#nform label{margin-top:20px;font-size:19px}#nform textarea{background:#f5f2e8;color:#1c1a14;border-color:#8b8676;font-size:19px;line-height:1.5}
+#nst{min-height:1.5em;margin-top:8px;color:#1d6a3c;font-weight:800}#nform .gnav{margin-top:8px!important}#nform small{display:block;font-size:15px;line-height:1.4;color:#4a473d;margin-top:18px}
+#nlista b{font-weight:800}#nlista .res{color:#1c1a14;margin-top:2px}#notas #ncorpo :focus-visible{outline-color:var(--deep)}
+</style>
+<dialog id="notas" aria-labelledby="ntit"><div id="ntop"><button id="nfecha">Fechar</button><b id="ntit"></b><button id="ntodas">Ver todas</button></div>
+<div id="ncorpo" tabindex="-1"><div id="nform"><p id="ndata"></p><p id="ncaps"></p>
+<label>O que entendi<textarea id="ne" rows="5" maxlength="5000" placeholder="O que esta leitura mostrou a você?"></textarea></label>
+<label>Para a minha vida<textarea id="nv" rows="3" maxlength="5000" placeholder="O que muda no seu dia?"></textarea></label>
+<label>Minha oração<textarea id="no" rows="3" maxlength="5000" placeholder="O que você quer dizer a Deus?"></textarea></label>
+<p id="nst" role="status"></p><div class="gnav"><button id="npronto" class="main">Concluir</button><button id="ncopia">Copiar anotação</button></div>
+<small>O texto é salvo enquanto você escreve e fica só neste aparelho. Se apagar os dados do navegador, as anotações somem. Para guardar fora daqui, use Copiar anotação.</small></div><div id="nlista" hidden></div></div></dialog>
 <dialog id="leitor" aria-labelledby="ltit"><div id="ltop"><button id="lfecha">Fechar</button><b id="ltit"></b><button id="lmenos" aria-label="Diminuir letra">A−</button><button id="lmais" aria-label="Aumentar letra">A+</button></div>
-<div id="lcorpo" tabindex="-1"><article id="ltxt"></article><div id="lfim"><button id="lok" class="main"></button><button id="lvolta">Voltar</button></div>
+<div id="lcorpo" tabindex="-1"><article id="ltxt"></article><div id="lfim"><button id="lok" class="main"></button><button id="lnota">Anotações do dia</button><button id="lvolta">Voltar</button></div>
 <p id="lcred">Bíblia Livre, fevereiro de 2018. Copyright © Diego Santos, Mario Sérgio e Marco Teles. Licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>. Sem as notas de rodapé.</p></div></dialog>
 <script src="dados.js"></script>
 <script src="banco.js"></script>
+<script src="notas.js"></script>
 <script src="guia.js"></script>
 <script src="app.js"></script></body></html>

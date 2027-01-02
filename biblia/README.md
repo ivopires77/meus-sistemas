@@ -39,6 +39,10 @@ NVT e NTLH foram pedidas, mas têm direitos autorais: só entram com autorizaç�
 
 `guia.js`: menu de assuntos com exemplos para tocar. Abre sozinho só no primeiro login de cada número (`biblia_primeiro_acesso`), em qualquer aparelho, e pelo botão "Como funciona". O admin vê também os assuntos da tela dele. Ao mudar o app, atualizar o assunto correspondente.
 
+## Anotações
+
+`notas.js`: devocional por dia (o que entendi, para a minha vida, minha oração). Ficam só no aparelho (`biblia12-notas`, separadas por telefone) e não vão ao banco: o login não tem senha e o Ivo pediu para salvar só os dias lidos.
+
 ## Música do dia
 
 O botão "Ouvir aqui" abre o player do YouTube dentro do app. Se o dono do vídeo não permitir, usar "Abrir no YouTube".
