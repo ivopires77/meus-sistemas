@@ -81,13 +81,14 @@ function membro(){
  $('pp').textContent=ab?'Toque no círculo quando terminar de ler.':'Você está em dia com os dias anteriores.';
  $('pds').innerHTML=atras.slice(0,limite).map(i=>`<li><b>Dia ${i+1}</b> · ${SEM[dt(i).getDay()].toLowerCase()}, ${dm(dt(i))}<div class="chips">${caps(i).map(c=>bt(c)).join('')}</div><button class="nota" data-nota="${i}">${rotulo(i)}</button></li>`).join('');
  $('pmais').hidden=atras.length<=limite;
- $('ano').textContent=`Você leu ${n} de 365 dias (${n&&n<4?'menos de 1':Math.floor(n/3.65)}%)`;$('barra').firstChild.style.width=n/3.65+'%';
+ $('ano').textContent=`Você leu ${n} de 365 dias (${pctAno(n)})`;$('barra').firstChild.style.width=n/3.65+'%';
  $('mms').innerHTML=MES.map((m,j)=>{const ds=R.map((_,i)=>i).filter(i=>dt(i).getMonth()==j),l=ds.filter(lido).length;return`<div><b>${m[0].toUpperCase()+m.slice(1,3)}</b>${l} de ${ds.length}<u><i style="width:${100*l/ds.length}%"></i></u></div>`}).join('');
  // o sol anda no arco conforme os dias lidos
  const a=$('arco'),q=a.getPointAtLength(a.getTotalLength()*(.08+.84*n/365));$('sol').setAttribute('transform',`translate(${q.x} ${q.y})`);
  if(foco)document.querySelector(`#membro [data-k="${foco}"]`)?.focus({preventScroll:true})}
 function marcar(k){const i=+k.split('.')[0];on.has(k)?on.delete(k):on.add(k);if(i<hoje&&lido(i))feitos.add(i);(st.pend??={})[k]=on.has(k);st.lido=[...on];keep();paint();months();enviar()}
-function paint(){if(!st.adm)return st.fone&&membro();som();$('nvt').innerHTML='<p>Ler os capítulos</p>'+R[cur][0].map((c,j)=>`<div>${c[1]}${ler(c[1],cur+'.'+j)}</div>`).join('')+`<button class="nota" data-nota="${cur}">${rotulo(cur)}</button>`;const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
+function barra(){const n=R.filter((_,i)=>lido(i)).length,b=$('pct').firstChild;b.firstChild.style.width=n/3.65+'%';b.setAttribute('aria-valuenow',(n/3.65).toFixed(1));b.setAttribute('aria-valuetext',`${n} de 365 dias lidos`);$('pct').lastChild.textContent=pctAno(n)}
+function paint(){barra();if(!st.adm)return st.fone&&membro();som();$('nvt').innerHTML='<p>Ler os capítulos</p>'+R[cur][0].map((c,j)=>`<div>${c[1]}${ler(c[1],cur+'.'+j)}</div>`).join('')+`<button class="nota" data-nota="${cur}">${rotulo(cur)}</button>`;const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
  $('img').alt=`Dia ${cur+1}: ${R[cur][0].map(r=>r[1]).join('; ')}`;
  $('leg').textContent=text(cur);preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(text(cur));
  if($('hits').children.length!=b.length)$('hits').innerHTML=b.map((_,j)=>`<button data-j="${j}"></button>`).join('');
@@ -137,7 +138,7 @@ async function enviar(){if(enviando||!st.fone)return;enviando=true;
  enviando=false}
 const receber=l=>{on.clear();l.forEach(k=>on.add(k));for(const[k,v]of Object.entries(st.pend||{}))v?on.add(k):on.delete(k);st.lido=[...on];keep();paint();months()};
 async function buscar(){await enviar();const f=st.fone;try{const l=await rpc('biblia_entrar',{p_fone:f});if(f&&st.fone==f)receber(l)}catch{}}
-function tela(){const d=!!st.fone;$('entrar').hidden=d;$('app').hidden=$('plan').hidden=!d||!st.adm;$('membro').hidden=!d||!!st.adm;$('eu2').textContent=d?verFone(st.fone):'';$('eu').textContent=d?verFone(st.fone):'';$('adm').hidden=!st.adm;if(d){const f=st.fone;rpc('biblia_mostra_painel',{p_fone:f}).then(v=>{if(st.fone==f&&!!st.adm!=v){st.adm=v;keep();tela();paint()}},()=>{})}}
+function tela(){const d=!!st.fone;$('entrar').hidden=d;$('pct').hidden=!d;$('app').hidden=$('plan').hidden=!d||!st.adm;$('membro').hidden=!d||!!st.adm;$('eu2').textContent=d?verFone(st.fone):'';$('eu').textContent=d?verFone(st.fone):'';$('adm').hidden=!st.adm;if(d){const f=st.fone;rpc('biblia_mostra_painel',{p_fone:f}).then(v=>{if(st.fone==f&&!!st.adm!=v){st.adm=v;keep();tela();paint()}},()=>{})}}
 $('fone').oninput=e=>{const n=soFone(e.target.value);if(foneOk(n))e.target.value=verFone(n);$('erro').textContent=''};
 $('entrar').onsubmit=async e=>{e.preventDefault();const n=soFone($('fone').value),b=e.target.querySelector('button');
  if(!foneOk(n)){$('erro').textContent='Confira o número: DDD e 9 dígitos, como (11) 91234-5678.';$('fone').focus();return}

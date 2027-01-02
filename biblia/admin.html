@@ -48,7 +48,7 @@ function ver(){const q=$('busca').value.replace(/\D/g,''),o=$('ordem').value;
  const em=L.filter(x=>!x.falta).length;$('res').innerHTML=`<div><b>${L.length}</b>pessoas</div><div><b>${em}</b>em dia</div><div><b>${L.length-em}</b>atrasadas</div>`;
  const v=L.filter(x=>x.fone.includes(q)).sort((a,b)=>o=='a'?b.falta-a.falta||a.n-b.n:o=='l'?b.n-a.n:b.visto_em.localeCompare(a.visto_em));
  $('lista').innerHTML=v.map(x=>`<li><a href="https://wa.me/55${x.fone}" target="_blank" rel="noopener">${verFone(x.fone)}</a><span class="e ${x.falta?'at':'ok'}">${x.falta?dias(x.falta)+' em atraso':'Em dia'}</span>
-<small>Leu ${x.n} de 365${x.ult<0?'':` · último dia lido: ${data(x.ult)}`}</small><small>${(x.n/3.65).toFixed(0)}%</small><div class="bar"><i style="width:${x.n/3.65}%"></i></div></li>`).join('')||'<li>Nenhum número encontrado.</li>'}
+<small>Leu ${x.n} de 365${x.ult<0?'':` · último dia lido: ${data(x.ult)}`}</small><small>${pctAno(x.n)}</small><div class="bar"><i style="width:${x.n/3.65}%"></i></div></li>`).join('')||'<li>Nenhum número encontrado.</li>'}
 async function abrir(t){L=(await rpc('biblia_painel',{},t)).map(calc);$('login').hidden=true;$('painel').hidden=false;ver()}
 // a entrada fica guardada neste aparelho (refresh token), para digitar a senha só uma vez
 const K='biblia-admin';

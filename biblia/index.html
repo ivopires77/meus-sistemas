@@ -84,6 +84,12 @@ label{display:grid;gap:6px;font-weight:800}
 #conta{margin-top:32px!important;border-top:1px solid #dcd9cf;padding-top:12px}#sair2{background:none;color:#1c1a14;padding:0 4px;min-height:44px;text-decoration:underline}
 #resto :focus-visible{outline-color:var(--deep)}
 </style>
+<style>
+#pct{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--deep);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 18px 8px;box-shadow:0 2px 8px #0005}
+#pct div{height:12px;border-radius:6px;background:#ffffff38;overflow:hidden}#pct i{display:block;height:100%;border-radius:6px;background:var(--sun);transition:width .4s}
+#pct b{font-weight:800;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums lining-nums}
+</style>
+<div id="pct" hidden><div role="progressbar" aria-label="Andamento do ano" aria-valuemin="0" aria-valuemax="100"><i></i></div><b></b></div>
 <main id="membro" hidden>
 <div id="ceu"><button class="ajuda">Como funciona</button><svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path id="arco" d="M30 128Q195 -62 360 128" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 9"/><g id="sol"><circle r="26" fill="var(--sun)" opacity=".4"/><circle r="17" fill="var(--sun)"/></g><path d="M0 118C70 84 130 108 195 122S320 88 390 108V150H0Z" fill="var(--morro)"/><path d="M0 138C90 112 160 146 235 134S340 122 390 128V151H0Z" fill="var(--deep)"/></svg></div>
 <div id="dia"><h1 id="mdia"></h1><p id="mdata"></p><p id="mst" role="status"></p><div id="mcap" class="cap"></div><button id="mnota" class="nota"></button></div>

@@ -8,4 +8,6 @@ async function rpc(fn,body={},token){
 // só os 11 dígitos: DDD + 9 + número. Aceita +55 na frente.
 const soFone=s=>{let n=s.replace(/\D/g,'');if(n.length>11&&n.startsWith('55'))n=n.slice(2);return n.replace(/^0/,'')};
 const foneOk=n=>/^[1-9][1-9]9\d{8}$/.test(n);
+// porcentagem do ano com uma casa: 1 dia = 0,3%
+const pctAno=n=>(n/3.65).toFixed(1).replace('.0','').replace('.',',')+'%';
 const verFone=n=>n.replace(/^(\d{2})(\d{5})(\d{4})$/,'($1) $2-$3');
