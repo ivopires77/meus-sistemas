@@ -35,6 +35,10 @@ Abre o capítulo dentro do app, na Bíblia Livre (2018), licença CC BY 3.0 BR: 
 
 NVT e NTLH foram pedidas, mas têm direitos autorais: só entram com autorização da Mundo Cristão ou da SBB. O Ivo não quis a Nova Bíblia Viva.
 
+## Como funciona
+
+`guia.js`: menu de assuntos com exemplos para tocar. Abre sozinho no primeiro acesso e pelo botão "Como funciona". O admin vê também os assuntos da tela dele. Ao mudar o app, atualizar o assunto correspondente.
+
 ## Música do dia
 
 O botão "Ouvir aqui" abre o player do YouTube dentro do app. Se o dono do vídeo não permitir, usar "Abrir no YouTube".

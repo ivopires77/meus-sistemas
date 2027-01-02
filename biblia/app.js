@@ -140,7 +140,7 @@ $('fone').oninput=e=>{const n=soFone(e.target.value);if(foneOk(n))e.target.value
 $('entrar').onsubmit=async e=>{e.preventDefault();const n=soFone($('fone').value),b=e.target.querySelector('button');
  if(!foneOk(n)){$('erro').textContent='Confira o número: DDD e 9 dígitos, como (11) 91234-5678.';$('fone').focus();return}
  b.disabled=true;b.textContent='Entrando…';
- try{const l=await rpc('biblia_entrar',{p_fone:n,p_lido:[...on]});st.adm=await rpc('biblia_mostra_painel',{p_fone:n});st.fone=n;st.pend={};feitos.clear();limite=7;receber(l);tela();scrollTo(0,0)}
+ try{const l=await rpc('biblia_entrar',{p_fone:n,p_lido:[...on]});st.adm=await rpc('biblia_mostra_painel',{p_fone:n});st.fone=n;st.pend={};feitos.clear();limite=7;receber(l);tela();scrollTo(0,0);if(!st.guia){st.guia=1;keep();abrirGuia(st.adm,true)}}
  catch{$('erro').textContent='Não deu para entrar agora. Confira a internet e tente de novo.'}
  b.disabled=false;b.textContent='Entrar'};
 $('membro').onclick=e=>{const b=e.target.closest('[data-k]');if(b)marcar(b.dataset.k)};
@@ -168,6 +168,7 @@ const letra=d=>{st.tam=Math.min(32,Math.max(16,(st.tam||20)+d));if(d)keep();$('l
 $('lmais').onclick=()=>letra(2);$('lmenos').onclick=()=>letra(-2);letra(0);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ler]');if(b)abrirLeitor(b.dataset.ler)});
 if(history.state?.leitor)history.replaceState(null,'');
+document.querySelectorAll('.ajuda').forEach(b=>b.onclick=()=>abrirGuia(st.fone&&st.adm,st.fone));
 $('pmais').onclick=()=>{limite+=14;membro()};
 $('sair').onclick=$('sair2').onclick=async()=>{await enviar();if(Object.keys(st.pend||{}).length&&!confirm('Há marcações que ainda não foram salvas. Sair mesmo assim?'))return;delete st.fone;delete st.adm;st.pend={};receber([]);$('fone').value='';tela();scrollTo(0,0)};
 addEventListener('online',enviar);
