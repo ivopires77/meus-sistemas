@@ -33,8 +33,6 @@ label{display:grid;gap:6px;font-weight:800}
 #top{display:grid;gap:20px 48px}
 #card{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--sky);box-shadow:0 18px 40px #0006}
 #card img{width:100%;height:100%;display:block}
-#card button{position:absolute;left:3%;width:94%;min-height:0;padding:0;background:none;border-radius:10px}
-#card button:focus-visible{outline-color:var(--deep)}
 #som{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#00000038;border-radius:16px;padding:16px;margin-top:16px}#som p,#player{grid-column:1/-1}#st{font-weight:800;font-size:20px;line-height:1.2}#player:empty{display:none}#play[hidden]+a{grid-column:1/-1}
 #player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 #atop{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}#atop>*{font-size:16px;padding:8px 14px}#atop .ajuda{grid-column:2}
@@ -75,8 +73,8 @@ label{display:grid;gap:6px;font-weight:800}
 #resto h2 span{color:#a3231f}
 #pds{list-style:none;padding:0;margin:12px 0 0}#pds li{border-top:1px solid #dcd9cf;padding:14px 0}#pds b{font-weight:800}
 .chip{display:inline-flex;background:#eceae3;border-radius:12px;padding-right:5px;align-items:center}.chip .ler{min-height:36px;padding:0 12px;border-radius:9px;font-size:16px}
-#nvt{display:grid;gap:8px;background:#00000038;border-radius:16px;padding:16px;margin-top:16px}#nvt div{display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:800;font-size:19px}.lin .ler,.chip .ler{display:inline-flex;width:auto;background:var(--deep);color:#fff}.lin .ler{min-height:46px;padding:0 20px;font-size:17px;border-radius:12px}.chip .ler{min-height:36px;padding:0 12px}
-#nvt .ler{background:#ffffff24}
+#nvt{display:grid;gap:8px;background:#00000038;border-radius:16px;padding:16px;margin-top:16px}#nvt .cap{margin-top:0!important}.lin .ler,.chip .ler{display:inline-flex;width:auto;background:var(--deep);color:#fff}.lin .ler{min-height:46px;padding:0 20px;font-size:17px;border-radius:12px}.chip .ler{min-height:36px;padding:0 12px}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{background:#eceae3;color:#1c1a14;min-height:46px;padding:8px 14px 8px 10px;gap:8px}.chips i{width:24px;height:24px;border-width:3px;font-size:14px}
 #pmais{background:#eceae3;color:#1c1a14;width:100%}
 #barra{height:16px;border-radius:8px;background:#eceae3;overflow:hidden;margin:12px 0 20px}#barra i{display:block;height:100%;background:#1d6a3c}
@@ -99,8 +97,8 @@ label{display:grid;gap:6px;font-weight:800}
 </main>
 <main class="wrap" id="app" hidden><div id="top">
 <div><div id="atop"><a id="adm" class="btn main" href="admin.html" hidden>Admin: ver andamento do grupo</a><button class="ajuda">Como funciona</button></div><div id="nav"><button id="prev" aria-label="Dia anterior">‹</button><button id="today">Ir para hoje</button><button id="next" aria-label="Próximo dia">›</button></div>
-<div id="card"><img id="img" alt=""><div id="hits"></div></div>
-<section id="nvt" aria-label="Ler os capítulos"></section>
+<div id="card"><img id="img" alt=""></div>
+<section id="nvt" aria-label="Ler e marcar os capítulos"></section>
 <section id="som" aria-label="Música do dia"><p>Música do dia<br><b id="st"></b></p><div id="player"></div><button id="play" class="main">▶ Ouvir aqui</button><a id="yt" class="btn" target="_blank" rel="noopener">Abrir no YouTube</a></section></div>
 <div id="side"><h1>Bíblia em 12 meses</h1>
 <p>A imagem vai para o grupo com a leitura do dia, e o link do app já fica copiado. É só colar na legenda.</p>
@@ -109,7 +107,6 @@ label{display:grid;gap:6px;font-weight:800}
 <div id="cap"><h2>Link que vai com a imagem</h2><p id="leg"></p><button id="copy" class="main">Copiar link</button></div>
 <label>Nome no topo<input id="nome" maxlength="34"></label>
 <label>Versículo ou recado deste dia<textarea id="recado" rows="3" maxlength="170"></textarea></label>
-<label>Pergunta deste dia<input id="perg" maxlength="60"></label>
 <label>Música deste dia<select id="mus"></select></label>
 <div id="nova" hidden><label>Nome da música<input id="mt" maxlength="60"></label><label>Link do YouTube<input id="mu" type="url" inputmode="url" placeholder="Cole o link aqui"></label></div>
 <button id="lote">Baixar 14 dias de uma vez (ZIP)</button>

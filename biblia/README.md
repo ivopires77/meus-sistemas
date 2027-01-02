@@ -22,13 +22,13 @@ Endereço: https://biblia12meses.vercel.app (Vercel, pasta raiz `biblia`, public
 ## Envio no WhatsApp
 
 - A legenda é só o link do app (`APP` em `app.js`), a pedido do Ivo.
-- São dois desenhos em `draw`: com `marks`, a imagem da tela do admin (círculos, pergunta e música); sem `marks`, a que vai ao grupo (capítulos grandes e "Toque no link e leia agora").
+- A imagem da tela do admin é a mesma que vai ao grupo (`draw`). O admin marca a leitura na lista logo abaixo dela.
 - Android: a imagem vai com o link.
 - iPhone: o compartilhamento da web não leva imagem e texto juntos. Só a imagem é enviada, e o link fica copiado para colar. Não juntar `text` e `files` no iPhone.
 
 ## Onde ficam as edições
 
-As trocas de nome, versículo, pergunta e música ficam no navegador de quem editou (`localStorage`, chave `biblia12`). Não passam de um aparelho para outro.
+As trocas de nome, versículo e música ficam no navegador de quem editou (`localStorage`, chave `biblia12`). Não passam de um aparelho para outro.
 
 ## Botão Ler
 

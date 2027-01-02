@@ -2,8 +2,6 @@
 const R=PLANO,V=VERSICULOS,P=MUSICA_DO_DIA,S=MUSICAS.map(([t,a,v])=>({t,a,u:'https://youtu.be/'+v}));
 const $=i=>document.getElementById(i),MES='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' '),
 SEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],
-Q=['Qual verso você quer orar hoje?','O que esse texto mostra sobre Deus?','Que verso você quer guardar?','O que muda no seu dia com essa leitura?','Com quem você vai dividir isso hoje?','Pelo que você agradece hoje?','O que mais marcou você nesta semana?'],
-T={a:'Antigo Testamento',n:'Novo Testamento',s:'Salmos e Provérbios'},
 // céu alto, horizonte, sol, morro longe, morro perto
 C=[['#0f8fb3','#9be3d6','#fff2b0','#2fa7a0','#0b4a55'],['#f26b4e','#ffc48a','#fff3cf','#c9473f','#6b1d33'],['#3f7fd1','#bfe0f2','#ffe27a','#5b93b8','#173a63'],['#e5894a','#ffdf9e','#fff6d8','#b9622f','#5a2a17'],['#4f78b8','#f8c3b0','#fff0c9','#6f6f9c','#2c2f5c'],['#2c5f8a','#b5d3dc','#fdf3d0','#47809a','#12324a'],['#4c8f8b','#e4e3b4','#ffe08a','#3f7b6c','#16403a'],['#e0a518','#ffe9a0','#fffbe6','#b57f13','#4f3606'],['#e0567f','#ffc3c9','#fff1c7','#b23a68','#5a1437'],['#3c9a5f','#d3ecaf','#fff2a8','#2d7d50','#0f3f2c'],['#2979b5','#ffd0a3','#fff1c0','#3a6c94','#143250'],['#b3263a','#f7b48c','#ffe9a6','#8a1f35','#43101f']];
 const APP='https://biblia12meses.vercel.app';
@@ -19,9 +17,8 @@ on=new Set(st.lido||[]);
 const lido=i=>R[i][0].every((_,j)=>on.has(i+'.'+j));
 const keep=()=>{try{localStorage.setItem('biblia12',JSON.stringify(st))}catch{}};
 const verse=i=>st.rec[i]?[st.rec[i],'']:V[i],song=i=>st.mus[i]||S[P[i]];
-const ask=i=>st.q[i]??Q[dt(i).getDay()];
 const F=(w,s)=>`${w} ${s}px "Alegreya Sans","Segoe UI",sans-serif`;
-function draw(i,marks){
+function draw(i){
  const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d'),d=dt(i),p=C[d.getMonth()],r=R[i][0];
  const fit=(t,w,s,max)=>{do x.font=F(w,s);while(x.measureText(t).width>max&&--s>24);x.font=F(w,s)};
  let g=x.createLinearGradient(0,0,0,370);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);x.fillStyle=g;x.fillRect(0,0,1080,560);
@@ -40,32 +37,13 @@ function draw(i,marks){
  x.fillStyle=p[2];vl.forEach((l,n)=>x.fillText(l,60,530+n*(vs+8)));let ve=530+(vl.length-1)*(vs+8);
  if(vr){x.font=F(800,34);const rw=x.measureText(vr).width;x.font=F(500,vs);if(x.measureText(vl.at(-1)).width+rw+24>960)ve+=46;x.font=F(800,34);x.fillStyle='#fff';x.textAlign='right';x.fillText(vr,1020,ve);x.textAlign='left'}
  const y0=ve+36;x.fillStyle='#fff';x.fillRect(0,y0,1080,1440-y0);
- if(!marks){ // imagem para mandar: sem círculos nem linhas, só a leitura e a chamada para o app
+ // só a leitura e a chamada para o app; marcar e anotar é no app
   const fim=1230,pq=F(500,36),uma=r.length<6,lin=uma?r.length:Math.ceil(r.length/2),topo=y0+50;
   x.font=pq;x.fillStyle='#5b574b';x.fillText(i==hoje?'Leitura de hoje':'Leitura do dia',60,topo+20);
   const a=Math.min(uma?132:112,(fim-topo-50)/lin),ini=topo+36+(fim-topo-50-a*lin)/2;
   r.forEach(([,t],j)=>{const col=uma?0:j%2,l=uma?j:j>>1;fit(t,800,uma?Math.min(96,a*.8):Math.min(60,a*.66),uma?960:460);x.fillStyle='#1c1a14';x.fillText(t,60+col*490,ini+l*a+a*.68)});
   x.fillStyle=p[2];x.fillRect(0,fim,1080,210);x.fillStyle=p[4];x.font=F(800,68);x.fillText('Toque no link e leia agora',60,fim+92);x.font=F(500,42);x.fillText(APP.replace('https://',''),60,fim+152);
-  x.textAlign='right';x.fillText(Math.max(5,Math.round(R[i][1]*.125))+' min',1020,fim+152);x.textAlign='left';return[c,[]]}
- let y=y0+30;const bx=[];
- // até 2 capítulos: um por linha, grande. Mais que isso: duas colunas, agrupadas por testamento
- const grande=r.length<3,grupos=[...new Set(r.map(c=>c[0]))].map(k=>[k,r.flatMap((c,j)=>c[0]==k?[[c[1],j]]:[])]);
- const alt=grande?138:Math.min(104,Math.floor((1346-y-100-grupos.length*46)/grupos.reduce((n,g)=>n+Math.ceil(g[1].length/2),0)));
- const item=(t,j,X,Y,W,raio,tam,bx0)=>{const cy=Y,cx=X+raio+2;
-  fit(t,800,tam,W-raio*2-40);x.fillStyle='#1c1a14';x.fillText(t,X+raio*2+(grande?36:22),cy+tam*.34);
-  x.lineWidth=grande?8:6;x.strokeStyle=p[4];x.beginPath();x.arc(cx,cy,raio,0,7);x.stroke();
-  if(marks&&marks.has(i+'.'+j)){const q=raio/50;x.strokeStyle='#e5283f';x.lineWidth=20*q;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(cx-34*q,cy-4*q);x.quadraticCurveTo(cx-16*q,cy+14*q,cx-4*q,cy+34*q);x.quadraticCurveTo(cx+16*q,cy-30*q,cx+70*q,cy-66*q);x.stroke();x.lineCap='butt'}
-  bx[j]=bx0};
- for(const[k,cs]of grupos){x.fillStyle='#5b574b';x.font=F(500,34);
-  if(grande)cs.forEach(([t,j])=>{x.fillStyle='#5b574b';x.font=F(500,34);x.fillText(T[k],196,y+28);item(t,j,60,y+72,960,50,76,[32,y,1016,138]);y+=152});
-  else{x.fillText(T[k],60,y+30);y+=46;cs.forEach(([t,j],n)=>{const X=60+n%2*490,Y=y+(n>>1)*alt;item(t,j,X,Y+alt/2,470,Math.min(34,alt*.36),48,[X-20,Y,486,alt])});y+=Math.ceil(cs.length/2)*alt}}
- y+=2;x.fillStyle=p[1]+'66';x.fillRect(0,y,1080,1440-y);
- fit(ask(i),800,46,960);x.fillStyle=p[4];x.fillText(ask(i),60,y+64);
- x.strokeStyle=p[4]+'70';x.lineWidth=3;x.setLineDash([3,11]);x.lineCap='round';for(let l=y+148;l<1326;l+=78){x.beginPath();x.moveTo(60,l);x.lineTo(1020,l);x.stroke()}x.setLineDash([]);
- x.fillStyle=p[4];x.fillRect(0,1346,1080,94);x.fillStyle=p[2];x.beginPath();x.ellipse(76,1409,15,11,-.35,0,7);x.fill();x.fillRect(86,1366,6,42);x.beginPath();x.moveTo(86,1366);x.quadraticCurveTo(112,1372,108,1396);x.quadraticCurveTo(106,1382,86,1380);x.fill();
- const so=song(i);let mu=so.a?`${so.t} · ${so.a}`:so.t;x.font=F(800,34);if(so.a&&x.measureText(mu).width>640)mu=`${so.t} · ${so.a.split(/, | e /)[0]}`;fit(mu,800,38,640);x.fillStyle='#fff';x.fillText(mu,128,1390);x.font=F(500,29);x.fillStyle=p[2];x.fillText('Para ouvir, toque em Ouvir aqui',128,1424);
- x.fillStyle='#fff';x.font=F(500,34);x.textAlign='right';x.fillText('leitura: '+Math.max(5,Math.round(R[i][1]*.125))+' min',1020,1406);
- return[c,bx]}
+  x.textAlign='right';x.fillText(Math.max(5,Math.round(R[i][1]*.125))+' min',1020,fim+152);x.textAlign='left';return c}
 const fname=i=>{const d=dt(i),z=n=>String(n).padStart(2,'0');return`Dia ${String(i+1).padStart(3,'0')} - ${z(d.getDate())}-${z(d.getMonth()+1)}.png`};
 const blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
 // o player só é refeito quando a música muda, para marcar leitura não parar o som
@@ -74,12 +52,13 @@ function som(){const s=song(cur);$('st').textContent=s.a?`${s.t} · ${s.a}`:s.t;
 // tela de quem não é admin: capítulos de hoje, dias pendentes e andamento do ano
 const ler=(t,k)=>`<button class="ler" data-ler="${k}" aria-label="Ler ${t}">Ler</button>`;
 const rotulo=i=>'Anotações do dia'+(temNota(st.fone,i)?' ✓':'');
+// capítulo com círculo e botão Ler: st = linha grande, sem st = etiqueta dos pendentes
+const bt=([k,t,ok],st)=>`<div class="${st?'lin':'chip'}"><button data-k="${k}" aria-pressed="${ok}"><i aria-hidden="true">${ok?'✓':''}</i>${st?`<span>${t}<br><em>${ok?'Lido':parseInt(k)>hoje?'Não lido':'Pendente'}</em></span>`:t}</button>${ler(t,k)}</div>`;
 const feitos=new Set();let limite=7;
 function membro(){
  const d=dt(hoje),caps=i=>R[i][0].map((c,j)=>[i+'.'+j,c[1],on.has(i+'.'+j)]),n=R.filter((_,i)=>lido(i)).length,hj=caps(hoje),falta=hj.filter(c=>!c[2]).length,foco=document.activeElement?.dataset?.k;
  $('mdia').textContent='Dia '+(hoje+1);$('mdata').textContent=SEM[d.getDay()]+', '+dm(d);
  $('mst').textContent=falta?(falta==1?'Falta 1 capítulo hoje':`Faltam ${falta} capítulos hoje`):'Leitura de hoje concluída';
- const bt=([k,t,ok],st)=>`<div class="${st?'lin':'chip'}"><button data-k="${k}" aria-pressed="${ok}"><i aria-hidden="true">${ok?'✓':''}</i>${st?`<span>${t}<br><em>${ok?'Lido':'Pendente'}</em></span>`:t}</button>${ler(t,k)}</div>`;
  $('mcap').innerHTML=hj.map(c=>bt(c,1)).join('');
  $('mnota').dataset.nota=hoje;$('mnota').textContent=rotulo(hoje);
  const atras=[];for(let i=0;i<hoje;i++)if(!lido(i)||feitos.has(i))atras.push(i);
@@ -95,21 +74,19 @@ function membro(){
  if(foco)document.querySelector(`#membro [data-k="${foco}"]`)?.focus({preventScroll:true})}
 function marcar(k){const i=+k.split('.')[0];on.has(k)?on.delete(k):on.add(k);if(i<hoje&&lido(i))feitos.add(i);(st.pend??={})[k]=on.has(k);st.lido=[...on];keep();paint();months();enviar()}
 function barra(){const n=R.filter((_,i)=>lido(i)).length,b=$('pct').firstChild;b.firstChild.style.width=n/3.65+'%';b.setAttribute('aria-valuenow',(n/3.65).toFixed(1));b.setAttribute('aria-valuetext',`${n} de 365 dias lidos`);$('pct').lastChild.textContent=pctAno(n)}
-function paint(){barra();if(!st.adm)return st.fone&&membro();som();$('nvt').innerHTML='<p>Ler os capítulos</p>'+R[cur][0].map((c,j)=>`<div>${c[1]}${ler(c[1],cur+'.'+j)}</div>`).join('')+`<button class="nota" data-nota="${cur}">${rotulo(cur)}</button>`;const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
+function paint(){barra();if(!st.adm)return st.fone&&membro();som();const foco=document.activeElement?.dataset?.k;$('nvt').innerHTML=`<p>Ler e marcar os capítulos</p><div class="cap">${R[cur][0].map((c,j)=>bt([cur+'.'+j,c[1],on.has(cur+'.'+j)],1)).join('')}</div>`+`<button class="nota" data-nota="${cur}">${rotulo(cur)}</button>`;if(foco)document.querySelector(`#nvt [data-k="${foco}"]`)?.focus({preventScroll:true});const c=draw(cur);$('img').src=c.toDataURL('image/png');
  $('img').alt=`Dia ${cur+1}: ${R[cur][0].map(r=>r[1]).join('; ')}`;
- $('leg').textContent=APP;preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(APP);
- if($('hits').children.length!=b.length)$('hits').innerHTML=b.map((_,j)=>`<button data-j="${j}"></button>`).join('');
- b.forEach(([l,y,w,h],j)=>{const e=$('hits').children[j],k=cur+'.'+j;e.style.left=l/10.8+'%';e.style.width=w/10.8+'%';e.style.top=y/14.4+'%';e.style.height=h/14.4+'%';e.setAttribute('aria-label','Marcar '+R[cur][0][j][1]);e.setAttribute('aria-pressed',on.has(k))})}
+ $('leg').textContent=APP;preparar(c);$('wa').href='https://wa.me/?text='+encodeURIComponent(APP);}
 function months(){const n=R.filter((_,i)=>lido(i)).length;$('prog').textContent=`Você leu ${n} de 365 dias`;$('ms').innerHTML=MES.map((m,j)=>`<button data-m="${j}" aria-pressed="${j==mes}">${m[0].toUpperCase()+m.slice(1,3)}</button>`).join('');
  $('ds').innerHTML=R.map((r,i)=>dt(i).getMonth()==mes?`<button data-i="${i}" aria-current="${i==cur}"><b>${dt(i).getDate()} ${SEM[dt(i).getDay()].slice(0,3).toLowerCase()}${lido(i)?' <i role="img" aria-label="lido">✓</i>':''}</b><span>${r[0].map(a=>a[1]).join(' · ')}</span></button>`:'').join('')}
 function go(i){cur=Math.min(364,Math.max(0,i));mes=dt(cur).getMonth();const p=C[mes],s=document.documentElement.style;s.setProperty('--deep',p[4]);s.setProperty('--hor',p[1]);s.setProperty('--morro',p[3]);s.setProperty('--sky',p[0]);s.setProperty('--sun',p[2]);document.querySelector('meta[name=theme-color]').content=p[4];
- $('nome').value=st.nome;$('recado').value=st.rec[cur]||V[cur][0];drawMus();$('perg').value=ask(cur);$('prev').disabled=!cur;$('next').disabled=cur==364;$('today').textContent=cur==hoje?'Hoje':'Voltar para hoje';$('msg').textContent='';
+ $('nome').value=st.nome;$('recado').value=st.rec[cur]||V[cur][0];drawMus();$('prev').disabled=!cur;$('next').disabled=cur==364;$('today').textContent=cur==hoje?'Hoje':'Voltar para hoje';$('msg').textContent='';
  $('lote').textContent=`Baixar 14 dias de uma vez, a partir de ${dt(cur).getDate()}/${mes+1} (ZIP)`;paint();months()}
 const say=t=>$('msg').textContent=t;
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 function baixar(nome,data){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
-// o compartilhamento precisa abrir no mesmo toque, então a imagem em branco do dia fica pronta antes
-function preparar(){const i=cur;pronta=null;blob(draw(i,null)[0]).then(b=>{if(i==cur)pronta=new File([b],fname(i),{type:'image/png'})})}
+// o compartilhamento precisa abrir no mesmo toque, então a mesma imagem da tela já fica pronta como arquivo
+function preparar(c){const i=cur;pronta=null;blob(c).then(b=>{if(i==cur)pronta=new File([b],fname(i),{type:'image/png'})})}
 const copiar=()=>{try{return navigator.clipboard.writeText(APP).then(()=>true,()=>false)}catch{return Promise.resolve(false)}};
 // ZIP simples, sem compressão
 const tb=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),crc=b=>{let c=~0;for(const v of b)c=tb[(c^v)&255]^(c>>>8);return~c>>>0};
@@ -118,7 +95,6 @@ function zip(fs){const out=[],cd=[];let o=0,cl=0;for(const[n,b]of fs){const nm=n
  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,cl,true);e.setUint32(16,o,true);return new Blob([...out,...cd,e.buffer],{type:'application/zip'})}
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('today').onclick=()=>go(hoje);
 $('play').onclick=()=>{const f=document.createElement('iframe');f.title='Música do dia';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube.com/embed/${vid(song(cur).u)}?autoplay=1&playsinline=1`;$('player').replaceChildren(f);$('play').hidden=true};
-$('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;marcar(cur+'.'+b.dataset.j)};
 $('ms').onclick=e=>{const b=e.target.closest('button');if(b){mes=+b.dataset.m;months()}};
 $('ds').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);scrollTo(0,0)}};
 $('nome').oninput=e=>{st.nome=e.target.value;keep();paint()};
@@ -126,7 +102,6 @@ $('recado').oninput=e=>{const v=e.target.value.replace(/\s+/g,' ').trim();v&&v!=
 function drawMus(){const c=st.mus[cur],k=c?S.findIndex(s=>s.u==c.u&&s.t==c.t):P[cur];$('mus').innerHTML=S.map((s,j)=>[s,j]).sort((a,b)=>a[0].t.localeCompare(b[0].t,'pt')).map(([s,j])=>`<option value="${j}">${s.t} · ${s.a}</option>`).join('')+'<option value="x">Outra música, colar link</option>';$('mus').value=k<0?'x':k;$('nova').hidden=k>=0;if(k<0){$('mt').value=c.t;$('mu').value=c.u}}
 $('mus').onchange=e=>{const v=e.target.value;if(v=='x'){$('nova').hidden=false;$('mt').value=$('mu').value='';$('mt').focus();return}v==P[cur]?delete st.mus[cur]:st.mus[cur]=S[v];keep();drawMus();paint()};
 $('mt').oninput=$('mu').oninput=()=>{const t=$('mt').value.trim(),u=$('mu').value.trim();if(t&&/^https:\/\/\S+$/.test(u)){st.mus[cur]={t,a:'',u};say('');keep();paint()}else say('Preencha o nome e cole o link completo, começando com https://')};
-$('perg').oninput=e=>{st.q[cur]=e.target.value;keep();paint()};
 $('share').onclick=async()=>{
  if(!pronta)return say('A imagem ainda está sendo montada. Toque de novo.');
  const copia=copiar(),d={files:[pronta]};
@@ -136,7 +111,7 @@ $('share').onclick=async()=>{
  try{const p=navigator.share(d);if(IOS)say(await copia?'Link copiado. No WhatsApp, toque e segure no campo de legenda e escolha Colar.':'Depois de enviar, toque em Copiar link.');await p}
  catch(e){if(e.name!='AbortError'){baixar(pronta.name,pronta);say('Não deu para abrir o compartilhamento, então a imagem foi salva.')}}};
 $('save').onclick=async()=>{if(!pronta)return say('A imagem ainda está sendo montada. Toque de novo.');const c=copiar();baixar(pronta.name,pronta);say(await c?'Imagem salva e link copiado.':'Imagem salva. Toque em Copiar link para levar o endereço do app.')};
-$('lote').onclick=async()=>{const fs=[],n=Math.min(14,365-cur);for(let k=0;k<n;k++){say(`Montando ${k+1} de ${n}…`);fs.push([fname(cur+k),new Uint8Array(await(await blob(draw(cur+k,null)[0])).arrayBuffer())])}fs.push(['Link do app.txt',new TextEncoder().encode(APP)]);baixar(`Leituras a partir do dia ${cur+1}.zip`,zip(fs));say(`ZIP com ${n} imagens salvo.`)};
+$('lote').onclick=async()=>{const fs=[],n=Math.min(14,365-cur);for(let k=0;k<n;k++){say(`Montando ${k+1} de ${n}…`);fs.push([fname(cur+k),new Uint8Array(await(await blob(draw(cur+k))).arrayBuffer())])}fs.push(['Link do app.txt',new TextEncoder().encode(APP)]);baixar(`Leituras a partir do dia ${cur+1}.zip`,zip(fs));say(`ZIP com ${n} imagens salvo.`)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(APP);say('Link copiado.')}catch{say('Não deu para copiar. Use o botão Mandar só o link.')}};
 // login só com o telefone; sem internet as marcações esperam em st.pend
 let enviando=false;
@@ -153,7 +128,7 @@ $('entrar').onsubmit=async e=>{e.preventDefault();const n=soFone($('fone').value
  try{const novo=await rpc('biblia_primeiro_acesso',{p_fone:n}),l=await rpc('biblia_entrar',{p_fone:n,p_lido:[...on]});st.adm=await rpc('biblia_mostra_painel',{p_fone:n});st.fone=n;st.pend={};feitos.clear();limite=7;receber(l);tela();scrollTo(0,0);if(novo)abrirGuia(st.adm,true)}
  catch{$('erro').textContent='Não deu para entrar agora. Confira a internet e tente de novo.'}
  b.disabled=false;b.textContent='Entrar'};
-$('membro').onclick=e=>{const b=e.target.closest('[data-k]');if(b)marcar(b.dataset.k)};
+$('membro').onclick=$('nvt').onclick=e=>{const b=e.target.closest('[data-k]');if(b)marcar(b.dataset.k)};
 // leitura dentro do app (Bíblia Livre, um arquivo por livro em textos/)
 const livros={};let lk=null;
 const livro=c=>livros[c]??=fetch(`textos/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete livros[c];throw e});
