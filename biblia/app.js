@@ -63,11 +63,9 @@ function draw(i,marks){
  fit(ask(i),800,46,960);x.fillStyle=p[4];x.fillText(ask(i),60,y+64);
  x.strokeStyle=p[4]+'70';x.lineWidth=3;x.setLineDash([3,11]);x.lineCap='round';for(let l=y+148;l<1326;l+=78){x.beginPath();x.moveTo(60,l);x.lineTo(1020,l);x.stroke()}x.setLineDash([]);
  x.fillStyle=p[4];x.fillRect(0,1346,1080,94);x.fillStyle=p[2];x.beginPath();x.ellipse(76,1409,15,11,-.35,0,7);x.fill();x.fillRect(86,1366,6,42);x.beginPath();x.moveTo(86,1366);x.quadraticCurveTo(112,1372,108,1396);x.quadraticCurveTo(106,1382,86,1380);x.fill();
- const so=song(i);let mu=so.a?`${so.t} · ${so.a}`:so.t;x.font=F(800,34);if(so.a&&x.measureText(mu).width>640)mu=`${so.t} · ${so.a.split(/, | e /)[0]}`;fit(mu,800,38,640);x.fillStyle='#fff';x.fillText(mu,128,1390);x.font=F(500,29);x.fillStyle=p[2];x.fillText('Para ouvir, toque no link da legenda',128,1424);
+ const so=song(i);let mu=so.a?`${so.t} · ${so.a}`:so.t;x.font=F(800,34);if(so.a&&x.measureText(mu).width>640)mu=`${so.t} · ${so.a.split(/, | e /)[0]}`;fit(mu,800,38,640);x.fillStyle='#fff';x.fillText(mu,128,1390);x.font=F(500,29);x.fillStyle=p[2];x.fillText('Para ouvir, toque em Ouvir aqui',128,1424);
  x.fillStyle='#fff';x.font=F(500,34);x.textAlign='right';x.fillText('leitura: '+Math.max(5,Math.round(R[i][1]*.125))+' min',1020,1406);
  return[c,bx]}
-const text=()=>APP;
-const textoAntigo=i=>[`*${st.nome}*`,`Dia ${i+1} de 365 · ${SEM[dt(i).getDay()]}, ${dm(dt(i))}`,'',verse(i)[1]?`“${verse(i)[0]}” (${verse(i)[1]})`:verse(i)[0],'',...R[i][0].map(r=>'⬜ '+r[1]),'',`_${ask(i)}_`,'',`🎵 ${song(i).t}${song(i).a?' · '+song(i).a:''}`,song(i).u,'','Leu? Marque na imagem (ou troque ⬜ por ✅) e devolva no grupo.'].join('\n');
 const fname=i=>{const d=dt(i),z=n=>String(n).padStart(2,'0');return`Dia ${String(i+1).padStart(3,'0')} - ${z(d.getDate())}-${z(d.getMonth()+1)}.png`};
 const blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
 // o player só é refeito quando a música muda, para marcar leitura não parar o som
@@ -99,7 +97,7 @@ function marcar(k){const i=+k.split('.')[0];on.has(k)?on.delete(k):on.add(k);if(
 function barra(){const n=R.filter((_,i)=>lido(i)).length,b=$('pct').firstChild;b.firstChild.style.width=n/3.65+'%';b.setAttribute('aria-valuenow',(n/3.65).toFixed(1));b.setAttribute('aria-valuetext',`${n} de 365 dias lidos`);$('pct').lastChild.textContent=pctAno(n)}
 function paint(){barra();if(!st.adm)return st.fone&&membro();som();$('nvt').innerHTML='<p>Ler os capítulos</p>'+R[cur][0].map((c,j)=>`<div>${c[1]}${ler(c[1],cur+'.'+j)}</div>`).join('')+`<button class="nota" data-nota="${cur}">${rotulo(cur)}</button>`;const[c,b]=draw(cur,on);$('img').src=c.toDataURL('image/png');
  $('img').alt=`Dia ${cur+1}: ${R[cur][0].map(r=>r[1]).join('; ')}`;
- $('leg').textContent=text(cur);preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(text(cur));
+ $('leg').textContent=APP;preparar();$('wa').href='https://wa.me/?text='+encodeURIComponent(APP);
  if($('hits').children.length!=b.length)$('hits').innerHTML=b.map((_,j)=>`<button data-j="${j}"></button>`).join('');
  b.forEach(([l,y,w,h],j)=>{const e=$('hits').children[j],k=cur+'.'+j;e.style.left=l/10.8+'%';e.style.width=w/10.8+'%';e.style.top=y/14.4+'%';e.style.height=h/14.4+'%';e.setAttribute('aria-label','Marcar '+R[cur][0][j][1]);e.setAttribute('aria-pressed',on.has(k))})}
 function months(){const n=R.filter((_,i)=>lido(i)).length;$('prog').textContent=`Você leu ${n} de 365 dias`;$('ms').innerHTML=MES.map((m,j)=>`<button data-m="${j}" aria-pressed="${j==mes}">${m[0].toUpperCase()+m.slice(1,3)}</button>`).join('');
@@ -112,7 +110,7 @@ const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='Ma
 function baixar(nome,data){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 // o compartilhamento precisa abrir no mesmo toque, então a imagem em branco do dia fica pronta antes
 function preparar(){const i=cur;pronta=null;blob(draw(i,null)[0]).then(b=>{if(i==cur)pronta=new File([b],fname(i),{type:'image/png'})})}
-const copiar=()=>{try{return navigator.clipboard.writeText(text(cur)).then(()=>true,()=>false)}catch{return Promise.resolve(false)}};
+const copiar=()=>{try{return navigator.clipboard.writeText(APP).then(()=>true,()=>false)}catch{return Promise.resolve(false)}};
 // ZIP simples, sem compressão
 const tb=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),crc=b=>{let c=~0;for(const v of b)c=tb[(c^v)&255]^(c>>>8);return~c>>>0};
 function zip(fs){const out=[],cd=[];let o=0,cl=0;for(const[n,b]of fs){const nm=new TextEncoder().encode(n),mk=(sig,cen)=>{const a=[[4,sig],...(cen?[[2,20]]:[]),[2,20],[2,2048],[2,0],[2,0],[2,0x5621],[4,crc(b)],[4,b.length],[4,b.length],[2,nm.length],[2,0],...(cen?[[2,0],[2,0],[2,0],[4,0],[4,o]]:[])],u=new Uint8Array(a.reduce((s,q)=>s+q[0],0)),v=new DataView(u.buffer);let q=0;for(const[z,w]of a){z==2?v.setUint16(q,w,true):v.setUint32(q,w,true);q+=z}return u};
@@ -132,14 +130,14 @@ $('perg').oninput=e=>{st.q[cur]=e.target.value;keep();paint()};
 $('share').onclick=async()=>{
  if(!pronta)return say('A imagem ainda está sendo montada. Toque de novo.');
  const copia=copiar(),d={files:[pronta]};
- // no iPhone, mandar texto junto faz a imagem sumir; lá a legenda vai copiada para colar
- if(!IOS)d.text=text(cur);
- if(!navigator.canShare||!navigator.canShare(d)){baixar(pronta.name,pronta);return say('Imagem salva. Anexe no WhatsApp e cole a legenda.')}
- try{const p=navigator.share(d);if(IOS)say(await copia?'Legenda copiada. No WhatsApp, toque e segure no campo de legenda e escolha Colar.':'Depois de enviar, toque em Copiar legenda.');await p}
+ // no iPhone, mandar texto junto faz a imagem sumir; lá o link vai copiado para colar
+ if(!IOS)d.text=APP;
+ if(!navigator.canShare||!navigator.canShare(d)){baixar(pronta.name,pronta);return say('Imagem salva. Anexe no WhatsApp e cole o link.')}
+ try{const p=navigator.share(d);if(IOS)say(await copia?'Link copiado. No WhatsApp, toque e segure no campo de legenda e escolha Colar.':'Depois de enviar, toque em Copiar link.');await p}
  catch(e){if(e.name!='AbortError'){baixar(pronta.name,pronta);say('Não deu para abrir o compartilhamento, então a imagem foi salva.')}}};
-$('save').onclick=async()=>{if(!pronta)return say('A imagem ainda está sendo montada. Toque de novo.');const c=copiar();baixar(pronta.name,pronta);say(await c?'Imagem salva e legenda copiada.':'Imagem salva. Toque em Copiar legenda para levar o link da música.')};
-$('lote').onclick=async()=>{const fs=[],n=Math.min(14,365-cur);for(let k=0;k<n;k++){say(`Montando ${k+1} de ${n}…`);fs.push([fname(cur+k),new Uint8Array(await(await blob(draw(cur+k,null)[0])).arrayBuffer())])}fs.push(['Legendas.txt',new TextEncoder().encode(Array.from({length:n},(_,k)=>text(cur+k)).join('\n\n----------------\n\n'))]);baixar(`Leituras a partir do dia ${cur+1}.zip`,zip(fs));say(`ZIP com ${n} imagens salvo.`)};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text(cur));say('Legenda copiada, com o link da música.')}catch{say('Não deu para copiar. Use o botão Mandar só o texto.')}};
+$('save').onclick=async()=>{if(!pronta)return say('A imagem ainda está sendo montada. Toque de novo.');const c=copiar();baixar(pronta.name,pronta);say(await c?'Imagem salva e link copiado.':'Imagem salva. Toque em Copiar link para levar o endereço do app.')};
+$('lote').onclick=async()=>{const fs=[],n=Math.min(14,365-cur);for(let k=0;k<n;k++){say(`Montando ${k+1} de ${n}…`);fs.push([fname(cur+k),new Uint8Array(await(await blob(draw(cur+k,null)[0])).arrayBuffer())])}fs.push(['Link do app.txt',new TextEncoder().encode(APP)]);baixar(`Leituras a partir do dia ${cur+1}.zip`,zip(fs));say(`ZIP com ${n} imagens salvo.`)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(APP);say('Link copiado.')}catch{say('Não deu para copiar. Use o botão Mandar só o link.')}};
 // login só com o telefone; sem internet as marcações esperam em st.pend
 let enviando=false;
 async function enviar(){if(enviando||!st.fone)return;enviando=true;

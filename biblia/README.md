@@ -1,6 +1,6 @@
 # Bíblia em 12 meses
 
-Plano de leitura da Bíblia em 365 dias (1º/01 a 31/12/2027). Para cada dia, o app desenha uma imagem e monta uma legenda para mandar no grupo do WhatsApp. Site estático, sem etapa de build; só o login e o controle de leitura usam banco de dados.
+Plano de leitura da Bíblia em 365 dias (1º/01 a 31/12/2027). Para cada dia, o app desenha uma imagem para mandar, com o link do app na legenda, no grupo do WhatsApp. Site estático, sem etapa de build; só o login e o controle de leitura usam banco de dados.
 
 Endereço: https://biblia12meses.vercel.app (Vercel, pasta raiz `biblia`, publica sozinha a cada push na `main`). Painel: `/admin.html`. O endereço antigo, https://ivopires77.github.io/meus-sistemas/biblia/, continua funcionando.
 
@@ -21,9 +21,10 @@ Endereço: https://biblia12meses.vercel.app (Vercel, pasta raiz `biblia`, public
 
 ## Envio no WhatsApp
 
-- Android: a imagem vai com a legenda.
-- iPhone: o compartilhamento da web não leva imagem e texto juntos. Só a imagem é enviada, e a legenda fica copiada para colar. Não juntar `text` e `files` no iPhone.
-- O link da música só abre na legenda. Na imagem aparece apenas o nome.
+- A legenda é só o link do app (`APP` em `app.js`), a pedido do Ivo.
+- São dois desenhos em `draw`: com `marks`, a imagem da tela do admin (círculos, pergunta e música); sem `marks`, a que vai ao grupo (capítulos grandes e "Toque no link e leia agora").
+- Android: a imagem vai com o link.
+- iPhone: o compartilhamento da web não leva imagem e texto juntos. Só a imagem é enviada, e o link fica copiado para colar. Não juntar `text` e `files` no iPhone.
 
 ## Onde ficam as edições
 
@@ -70,6 +71,6 @@ Abrir http://localhost:8000/biblia/ e conferir a largura de celular (390 px).
 
 1. Publicar: juntar a branch `claude/biblia-12-meses` na `main`.
 2. Incluir "Bíblia em 12 meses" na lista do `index.html` da raiz.
-3. Testar no iPhone: enviar a imagem, colar a legenda e abrir o link da música.
+3. Testar no iPhone: enviar a imagem, colar o link na legenda e abrir o app por ele.
 
-Ideias ainda não decididas com o Ivo: link na legenda para abrir o texto dos capítulos e guardar as edições na nuvem.
+Ideias ainda não decididas com o Ivo: guardar as edições na nuvem.
