@@ -6,6 +6,7 @@ Q=['Qual verso você quer orar hoje?','O que esse texto mostra sobre Deus?','Que
 T={a:'Antigo Testamento',n:'Novo Testamento',s:'Salmos e Provérbios'},
 // céu alto, horizonte, sol, morro longe, morro perto
 C=[['#0f8fb3','#9be3d6','#fff2b0','#2fa7a0','#0b4a55'],['#f26b4e','#ffc48a','#fff3cf','#c9473f','#6b1d33'],['#3f7fd1','#bfe0f2','#ffe27a','#5b93b8','#173a63'],['#e5894a','#ffdf9e','#fff6d8','#b9622f','#5a2a17'],['#4f78b8','#f8c3b0','#fff0c9','#6f6f9c','#2c2f5c'],['#2c5f8a','#b5d3dc','#fdf3d0','#47809a','#12324a'],['#4c8f8b','#e4e3b4','#ffe08a','#3f7b6c','#16403a'],['#e0a518','#ffe9a0','#fffbe6','#b57f13','#4f3606'],['#e0567f','#ffc3c9','#fff1c7','#b23a68','#5a1437'],['#3c9a5f','#d3ecaf','#fff2a8','#2d7d50','#0f3f2c'],['#2979b5','#ffd0a3','#fff1c0','#3a6c94','#143250'],['#b3263a','#f7b48c','#ffe9a6','#8a1f35','#43101f']];
+const APP='https://biblia12meses.vercel.app';
 const dt=i=>new Date(2027,0,1+i),now=new Date(),
 hoje=Math.min(364,Math.max(0,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2027,0,1))/864e5))),
 dm=d=>(d.getDate()==1?'1º':d.getDate())+' de '+MES[d.getMonth()];
@@ -39,6 +40,13 @@ function draw(i,marks){
  x.fillStyle=p[2];vl.forEach((l,n)=>x.fillText(l,60,530+n*(vs+8)));let ve=530+(vl.length-1)*(vs+8);
  if(vr){x.font=F(800,34);const rw=x.measureText(vr).width;x.font=F(500,vs);if(x.measureText(vl.at(-1)).width+rw+24>960)ve+=46;x.font=F(800,34);x.fillStyle='#fff';x.textAlign='right';x.fillText(vr,1020,ve);x.textAlign='left'}
  const y0=ve+36;x.fillStyle='#fff';x.fillRect(0,y0,1080,1440-y0);
+ if(!marks){ // imagem para mandar: sem círculos nem linhas, só a leitura e a chamada para o app
+  const fim=1230,pq=F(500,36),uma=r.length<6,lin=uma?r.length:Math.ceil(r.length/2),topo=y0+50;
+  x.font=pq;x.fillStyle='#5b574b';x.fillText(i==hoje?'Leitura de hoje':'Leitura do dia',60,topo+20);
+  const a=Math.min(uma?132:112,(fim-topo-50)/lin),ini=topo+36+(fim-topo-50-a*lin)/2;
+  r.forEach(([,t],j)=>{const col=uma?0:j%2,l=uma?j:j>>1;fit(t,800,uma?Math.min(96,a*.8):Math.min(60,a*.66),uma?960:460);x.fillStyle='#1c1a14';x.fillText(t,60+col*490,ini+l*a+a*.68)});
+  x.fillStyle=p[2];x.fillRect(0,fim,1080,210);x.fillStyle=p[4];x.font=F(800,68);x.fillText('Toque no link e leia agora',60,fim+92);x.font=F(500,42);x.fillText(APP.replace('https://',''),60,fim+152);
+  x.textAlign='right';x.fillText(Math.max(5,Math.round(R[i][1]*.125))+' min',1020,fim+152);x.textAlign='left';return[c,[]]}
  let y=y0+30;const bx=[];
  // até 2 capítulos: um por linha, grande. Mais que isso: duas colunas, agrupadas por testamento
  const grande=r.length<3,grupos=[...new Set(r.map(c=>c[0]))].map(k=>[k,r.flatMap((c,j)=>c[0]==k?[[c[1],j]]:[])]);
@@ -58,7 +66,8 @@ function draw(i,marks){
  const so=song(i);let mu=so.a?`${so.t} · ${so.a}`:so.t;x.font=F(800,34);if(so.a&&x.measureText(mu).width>640)mu=`${so.t} · ${so.a.split(/, | e /)[0]}`;fit(mu,800,38,640);x.fillStyle='#fff';x.fillText(mu,128,1390);x.font=F(500,29);x.fillStyle=p[2];x.fillText('Para ouvir, toque no link da legenda',128,1424);
  x.fillStyle='#fff';x.font=F(500,34);x.textAlign='right';x.fillText('leitura: '+Math.max(5,Math.round(R[i][1]*.125))+' min',1020,1406);
  return[c,bx]}
-const text=i=>[`*${st.nome}*`,`Dia ${i+1} de 365 · ${SEM[dt(i).getDay()]}, ${dm(dt(i))}`,'',verse(i)[1]?`“${verse(i)[0]}” (${verse(i)[1]})`:verse(i)[0],'',...R[i][0].map(r=>'⬜ '+r[1]),'',`_${ask(i)}_`,'',`🎵 ${song(i).t}${song(i).a?' · '+song(i).a:''}`,song(i).u,'','Leu? Marque na imagem (ou troque ⬜ por ✅) e devolva no grupo.'].join('\n');
+const text=()=>APP;
+const textoAntigo=i=>[`*${st.nome}*`,`Dia ${i+1} de 365 · ${SEM[dt(i).getDay()]}, ${dm(dt(i))}`,'',verse(i)[1]?`“${verse(i)[0]}” (${verse(i)[1]})`:verse(i)[0],'',...R[i][0].map(r=>'⬜ '+r[1]),'',`_${ask(i)}_`,'',`🎵 ${song(i).t}${song(i).a?' · '+song(i).a:''}`,song(i).u,'','Leu? Marque na imagem (ou troque ⬜ por ✅) e devolva no grupo.'].join('\n');
 const fname=i=>{const d=dt(i),z=n=>String(n).padStart(2,'0');return`Dia ${String(i+1).padStart(3,'0')} - ${z(d.getDate())}-${z(d.getMonth()+1)}.png`};
 const blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
 // o player só é refeito quando a música muda, para marcar leitura não parar o som
