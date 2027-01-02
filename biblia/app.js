@@ -140,7 +140,7 @@ $('fone').oninput=e=>{const n=soFone(e.target.value);if(foneOk(n))e.target.value
 $('entrar').onsubmit=async e=>{e.preventDefault();const n=soFone($('fone').value),b=e.target.querySelector('button');
  if(!foneOk(n)){$('erro').textContent='Confira o número: DDD e 9 dígitos, como (11) 91234-5678.';$('fone').focus();return}
  b.disabled=true;b.textContent='Entrando…';
- try{const l=await rpc('biblia_entrar',{p_fone:n,p_lido:[...on]});st.adm=await rpc('biblia_mostra_painel',{p_fone:n});st.fone=n;st.pend={};feitos.clear();limite=7;receber(l);tela();scrollTo(0,0);if(!st.guia){st.guia=1;keep();abrirGuia(st.adm,true)}}
+ try{const novo=await rpc('biblia_primeiro_acesso',{p_fone:n}),l=await rpc('biblia_entrar',{p_fone:n,p_lido:[...on]});st.adm=await rpc('biblia_mostra_painel',{p_fone:n});st.fone=n;st.pend={};feitos.clear();limite=7;receber(l);tela();scrollTo(0,0);if(novo)abrirGuia(st.adm,true)}
  catch{$('erro').textContent='Não deu para entrar agora. Confira a internet e tente de novo.'}
  b.disabled=false;b.textContent='Entrar'};
 $('membro').onclick=e=>{const b=e.target.closest('[data-k]');if(b)marcar(b.dataset.k)};

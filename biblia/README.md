@@ -37,7 +37,7 @@ NVT e NTLH foram pedidas, mas têm direitos autorais: só entram com autorizaç�
 
 ## Como funciona
 
-`guia.js`: menu de assuntos com exemplos para tocar. Abre sozinho no primeiro acesso e pelo botão "Como funciona". O admin vê também os assuntos da tela dele. Ao mudar o app, atualizar o assunto correspondente.
+`guia.js`: menu de assuntos com exemplos para tocar. Abre sozinho só no primeiro login de cada número (`biblia_primeiro_acesso`), em qualquer aparelho, e pelo botão "Como funciona". O admin vê também os assuntos da tela dele. Ao mudar o app, atualizar o assunto correspondente.
 
 ## Música do dia
 
